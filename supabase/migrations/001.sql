@@ -1,0 +1,17 @@
+begin;
+create schema if not exists bank;
+revoke all on schema bank from public;
+set local search_path=bank;
+create table if not exists directions(code text primary key,name text unique,pos int);
+insert into directions values ('profile','ЕГЭ · Математика · Профиль',1),('base','ЕГЭ · Математика · База',2),('inf','ЕГЭ · Информатика',3),('oge','ОГЭ · Математика',4),('oge-inf','ОГЭ · Информатика',5) on conflict do nothing;
+create table if not exists numbers(id serial primary key,direction text references directions not null,pos int not null check(pos>0),name text not null,unique(direction,pos));
+create table if not exists topics(id serial primary key,parent int references numbers not null,pos int not null,name text not null,unique(parent,name));
+create table if not exists prototypes(id serial primary key,parent int references topics not null,pos int not null,name text not null,unique(parent,name));
+create table if not exists tasks(id serial primary key,prototype int references prototypes not null,status text default 'draft' check(status in ('draft','published','archived')),version integer default 1,data jsonb not null,created timestamptz default now(),updated timestamptz default now());
+create index if not exists branch on tasks(status,prototype,id);
+create index if not exists search on tasks using gin(to_tsvector('russian', (data->>'body')||' '||(data->>'source')));
+create table if not exists files(id serial primary key,task int references tasks not null,key text unique,name text,mime text,size int,section text,description text,active boolean default false);
+create index if not exists attachments on files(task);
+create table if not exists operations(key text primary key,digest text,result jsonb,created timestamptz default now());
+create or replace view paths as select d.code direction,d.pos dp,n.id number,n.pos num,n.name title,t.id topic,t.name theme,t.pos tp,p.id prototype,p.name kind,p.pos pp from directions d join numbers n on n.direction=d.code join topics t on t.parent=n.id join prototypes p on p.parent=t.id;
+commit;
