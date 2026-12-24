@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: bank-service-api
+    runtime: python
+    plan: free
+    buildCommand: uv sync --project backend --locked --no-dev
+    startCommand: backend/.venv/bin/python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /api/v1/catalog
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.13
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+  - type: web
+    name: bank-service-catalog
+    runtime: static
+    buildCommand: npm --prefix frontend ci && npm --prefix frontend run build
+    staticPublishPath: ./frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
