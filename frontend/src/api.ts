@@ -60,8 +60,10 @@ export class Problem extends Error {
 }
 export let token = "";
 export function login(t: string) {
+  if (!t) interrupted.clear();
   token = t;
 }
+const interrupted = new Map<string, string>();
 export async function api<T>(
   path: string,
   method = "GET",
@@ -70,7 +72,9 @@ export async function api<T>(
   const headers: Record<string, string> = {};
   if (token && path.startsWith("/admin"))
     headers.Authorization = "Bearer " + token;
-  if (method !== "GET") headers["Idempotency-Key"] = crypto.randomUUID();
+  const key = method + path + JSON.stringify(body);
+  if (method !== "GET")
+    headers["Idempotency-Key"] = interrupted.get(key) || crypto.randomUUID();
   if (body && !(body instanceof FormData))
     headers["Content-Type"] = "application/json";
   for (let i = 0; ; i++) {
@@ -90,9 +94,13 @@ export async function api<T>(
         e.fields = d || {};
         throw e;
       }
-      return await r.json();
+      const result = await r.json();
+      interrupted.delete(key);
+      return result;
     } catch (e) {
       if (e instanceof Problem) throw e;
+      if (method !== "GET" && !(body instanceof FormData))
+        interrupted.set(key, headers["Idempotency-Key"]);
       if (i || method !== "GET")
         throw new Error("Сервер недоступен. Повторите запрос.");
     }

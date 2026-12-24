@@ -303,6 +303,10 @@ output {
   .editor {
     display: block;
   }
+  .editor.showPreview > .panel,
+  .editor.showInput > section {
+    display: none;
+  }
   .editor section {
     position: static;
     max-height: none;

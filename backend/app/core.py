@@ -17,6 +17,7 @@ url = os.getenv("SUPABASE_URL", "")
 def pool():
     return ConnectionPool(
         os.environ["DATABASE_URL"],
+        open=True,
         min_size=1,
         max_size=8,
         timeout=5,
@@ -98,12 +99,16 @@ def get(c, id, admin=False, lock=False):
     return present(c, row, admin)
 
 
-def present(c, row, admin=False):
+def present(c, row, admin=False, grouped=None):
     data = row.pop("data")
     if not admin:
         data.pop("note", None)
-    files = c.execute(
-        "select id,name,mime,size,section,description,active from files where task=%s and (active or %s) order by id",
-        (row["id"], admin),
-    ).fetchall()
+    files = (
+        grouped.get(row["id"], [])
+        if grouped is not None
+        else c.execute(
+            "select id,name,mime,size,section,description,active from files where task=%s and (active or %s) order by id",
+            (row["id"], admin),
+        ).fetchall()
+    )
     return dict(row, **data, files=files)

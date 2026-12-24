@@ -1,5 +1,6 @@
 """Проверка и загрузка пакета через API, без ключей хранилища."""
 
+import subprocess
 import argparse, os, json, hashlib, sys
 from pathlib import Path
 import httpx
@@ -8,11 +9,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 from app.tasks import Record
 from app.core import root
 
+root = Path(os.getenv("BANK_LOG_DIR", root))
 parser = argparse.ArgumentParser()
 parser.add_argument("file", type=Path)
 parser.add_argument("--apply", action="store_true")
 args = parser.parse_args()
-endpoint = os.getenv("BANK_API", "http://127.0.0.1:8000") + "/api/v1"
+endpoint = os.getenv("BANK_API", "http://127.0.0.1:58200") + "/api/v1"
 if not endpoint.startswith(("https://", "http://127.0.0.1:")):
     raise SystemExit("Требуется HTTPS")
 items = [
@@ -30,11 +32,16 @@ with httpx.Client(base_url=endpoint, timeout=20) as client:
         data = item.model_dump()
         key = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
         batch[key] = data
+    subprocess.run(
+        ["node", str(Path(__file__).resolve().parents[1] / "frontend/validate.mjs")],
+        input=json.dumps(list(batch.values())).encode(),
+        check=True,
+    )
     print(f"Всего {len(items)}, уникальных {len(batch)}")
     if args.apply:
         token = os.getenv("BANK_TOKEN") or (
             os.getenv("LOCAL_OWNER")
-            if endpoint == "http://127.0.0.1:8000/api/v1"
+            if endpoint == "http://127.0.0.1:58200/api/v1"
             else None
         )
         if not token:

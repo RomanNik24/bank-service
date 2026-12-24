@@ -14,7 +14,14 @@ const env = import.meta.env;
 const auth = env.VITE_SUPABASE_URL
   ? createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY)
   : null;
-const empty:Task = {direction:"",number:0,topic:0,num:0,title:"",theme:"",kind:"",
+const empty: Task = {
+  direction: "",
+  number: 0,
+  topic: 0,
+  num: 0,
+  title: "",
+  theme: "",
+  kind: "",
   id: 0,
   version: 0,
   prototype: Number(new URLSearchParams(location.search).get("prototype")),
@@ -50,6 +57,15 @@ export default function Admin({ tree }: { tree: Tree }) {
     [kind, choose] = useState<"numbers" | "topics" | "prototypes">("numbers"),
     [edit, pick] = useState(0),
     [section, select] = useState("body");
+  const [previewOnly, showPreview] = useState(false);
+  useEffect(() => {
+    if (!auth) return;
+    const { data } = auth.auth.onAuthStateChange((event, session) => {
+      if (session) login(session.access_token);
+      if (event === "SIGNED_OUT") login("");
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
   const path = "/admin/tasks";
   async function refresh() {
     list(await api<Task[]>(path + "?status=" + status + "&page=" + page));
@@ -448,7 +464,12 @@ export default function Admin({ tree }: { tree: Tree }) {
           </button>
           <output>{msg}</output>
         </div>
-        <div className="editor">
+        <button className="mobile" onClick={() => showPreview(!previewOnly)}>
+          {previewOnly ? "Редактировать" : "Предпросмотр"}
+        </button>
+        <div
+          className={"editor " + (previewOnly ? "showPreview" : "showInput")}
+        >
           <div className="panel">
             <label>
               Прототип
@@ -566,4 +587,3 @@ export default function Admin({ tree }: { tree: Tree }) {
     await save();
   }
 }
-

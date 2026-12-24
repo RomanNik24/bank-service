@@ -28,7 +28,12 @@ if os.getenv("WEB_ORIGIN"):
 
 @app.exception_handler(IntegrityError)
 async def conflict(request, e):
-    return JSONResponse({"detail": "Проверьте родителя и уникальность записи"}, 409)
+    return JSONResponse(
+        {
+            "detail": "РџСЂРѕРІРµСЂСЊС‚Рµ СЂРѕРґРёС‚РµР»СЏ Рё СѓРЅРёРєР°Р»СЊРЅРѕСЃС‚СЊ Р·Р°РїРёСЃРё"
+        },
+        409,
+    )
 
 
 @app.middleware("http")
@@ -74,21 +79,28 @@ def listing(
     c=DB,
 ):
     if not c.execute("select 1 from directions where code=%s", (direction,)).fetchone():
-        fail("Нет направления")
+        fail("РќРµС‚ РЅР°РїСЂР°РІР»РµРЅРёСЏ")
     where = ["status='published'", "direction=%s"]
     args = [direction]
-    for table, field, value in (
-        ("numbers", "number", number),
-        ("topics", "topic", topic),
-        ("prototypes", "prototype", prototype),
+
+    if (
+        any(v is not None for v in (number, topic, prototype))
+        and not c.execute(
+            """select 1 from numbers n left join topics t on n.id=t.parent
+        left join prototypes p on t.id=p.parent where direction=%s
+        and (%s::int is null or n.id=%s) and (%s::int is null or t.id=%s)
+        and (%s::int is null or p.id=%s)""",
+            (direction, number, number, topic, topic, prototype, prototype),
+        ).fetchone()
+    ):
+        fail("Несовместимые разделы")
+    for field, value in (
+        ("number", number),
+        ("topic", topic),
+        ("prototype", prototype),
     ):
         if value is None:
             continue
-        if not c.execute(
-            f"""select 1 from numbers n left join topics t on n.id=t.parent left join prototypes p on t.id=p.parent where direction=%s and (%s::int is null or n.id=%s) and (%s::int is null or t.id=%s) and ({"p.id=%s" if prototype is not None else "%s::int is null"})""",
-            (direction, number, number, topic, topic, prototype),
-        ).fetchone():
-            fail("Несовместимые разделы")
         where.append(field + "=%s")
         args.append(value)
     if q.strip():
@@ -104,4 +116,15 @@ def listing(
         + " order by num,tp,topic,pp,prototype,data->>'difficulty',id limit 20 offset %s",
         args + [(page - 1) * 20],
     ).fetchall()
-    return {"items": [present(c, row) for row in rows], "total": total, "page": page}
+    grouped = {}
+    if rows:
+        for f in c.execute(
+            "select task,id,name,mime,size,section,description,active from files where active and task=any(%s) order by id",
+            ([r["id"] for r in rows],),
+        ):
+            grouped.setdefault(f.pop("task"), []).append(f)
+    return {
+        "items": [present(c, row, grouped=grouped) for row in rows],
+        "total": total,
+        "page": page,
+    }

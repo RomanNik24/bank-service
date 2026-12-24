@@ -73,5 +73,36 @@ def isolated():
 
 
 if __name__ == "__main__":
+    import subprocess, threading, time
+
     with isolated():
-        uvicorn.run(app, host="127.0.0.1", port=58100, log_level="warning")
+        server = uvicorn.Server(
+            uvicorn.Config(app, host="127.0.0.1", port=58100, log_level="warning")
+        )
+        thread = threading.Thread(target=server.run, daemon=True)
+        thread.start()
+        try:
+            for _ in range(100):
+                if server.started:
+                    break
+                if not thread.is_alive():
+                    raise RuntimeError("Порт тестового API занят")
+                time.sleep(0.1)
+            else:
+                raise RuntimeError("Тестовый API недоступен")
+            cmd = [
+                "node",
+                "node_modules/@playwright/test/cli.js",
+                "test",
+                *sys.argv[1:],
+            ]
+            raise SystemExit(
+                subprocess.call(
+                    cmd,
+                    cwd=root / "frontend",
+                    env=os.environ | {"BANK_LOG_DIR": str(files.root)},
+                )
+            )
+        finally:
+            server.should_exit = True
+            thread.join(10)
