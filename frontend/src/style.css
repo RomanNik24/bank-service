@@ -458,3 +458,29 @@ output {
     overflow-wrap: anywhere;
   }
 }
+
+.local-topics {
+  border-top: 1px solid var(--stroke);
+  margin-top: 20px;
+}
+.local-topics h3 {
+  color: var(--fg);
+  font-size: 18px;
+}
+.topic-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 0 24px;
+}
+.topic-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--stroke);
+  overflow-wrap: anywhere;
+}
+.topic-links span {
+  color: var(--dim);
+}

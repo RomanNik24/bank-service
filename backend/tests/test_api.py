@@ -191,3 +191,42 @@ def test_copy_files(api):
     assert result["status"] == "draft"
     assert api.get(f"admin/files/{other}").content == b"copy"
     assert api.get(f"files/{other}", headers={"Authorization": ""}).status_code == 404
+
+
+def test_order_ignores_topic_and_difficulty(api):
+    number = api.get("catalog").json()["numbers"][0]["id"]
+
+    def branch(table, name, parent, pos):
+        return api.post(
+            "admin/" + table, json={"name": name, "parent": parent, "pos": pos}
+        ).json()["id"]
+
+    def publish(name, pos, difficulty):
+        topic = branch("topics", name, number, pos)
+        prototype = branch("prototypes", name, topic, 1)
+        task = api.post(
+            "admin/tasks",
+            json=dict(
+                prototype=prototype,
+                body="контрольпорядка",
+                source="Тест",
+                note="Тест",
+                answer="2",
+                solution="1 + 1",
+                original=True,
+                year="2026",
+                difficulty=difficulty,
+            ),
+        ).json()["id"]
+        assert (
+            api.post(f"admin/tasks/{task}/publish", json={"version": 1}).status_code
+            == 200
+        )
+        return task
+
+    ids = [publish("Поздняя тема", 12, 3), publish("Ранняя тема", 2, 1)]
+    for extra in ({}, {"collection": "author"}, {"q": "контрольпорядка"}):
+        rows = api.get(
+            "tasks", params={"direction": "profile", "number": number, **extra}
+        ).json()["items"]
+        assert [row["id"] for row in rows if row["id"] in ids] == ids

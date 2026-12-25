@@ -34,7 +34,15 @@ function Asset({ f, preview }: { f: FileRow; preview: boolean }) {
     </a>
   );
 }
-export function Card({ t, preview = false }: { t: Task; preview?: boolean }) {
+export function Card({
+  t,
+  preview = false,
+  context,
+}: {
+  t: Task;
+  preview?: boolean;
+  context?: string;
+}) {
   const [copy, set] = useState("");
   const url = location.origin + "/tasks/" + t.id;
   function block(k: "body" | "solution" | "answer") {
@@ -57,7 +65,7 @@ export function Card({ t, preview = false }: { t: Task; preview?: boolean }) {
                 (f) => href === "/api/v1/files/" + f.id,
               );
               if (attachment) return <Asset f={attachment} preview={preview} />;
-              return href?.startsWith("https://") ? (
+              return publicLink(href) ? (
                 <a href={href} rel="noreferrer" target="_blank">
                   {children}
                 </a>
@@ -79,6 +87,7 @@ export function Card({ t, preview = false }: { t: Task; preview?: boolean }) {
   }
   return (
     <article>
+      {context && <small>{context}</small>}
       <div className="line">
         <strong>
           {preview ? "Предпросмотр" : <a href={url}>Задача №{t.id}</a>}
@@ -120,7 +129,7 @@ export function Card({ t, preview = false }: { t: Task; preview?: boolean }) {
         ))}
       </div>
       <footer>
-        {t.link.startsWith("https://") ? (
+        {publicLink(t.link) ? (
           <a href={t.link} target="_blank" rel="noreferrer">
             {t.source} ↗
           </a>
@@ -133,4 +142,13 @@ export function Card({ t, preview = false }: { t: Task; preview?: boolean }) {
       </footer>
     </article>
   );
+}
+
+function publicLink(value?: string) {
+  if (!value?.startsWith("https://")) return false;
+  try {
+    return !/(^|\.)shkolkovo\.online\.?$/i.test(new URL(value).hostname);
+  } catch {
+    return false;
+  }
 }

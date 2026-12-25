@@ -540,12 +540,14 @@ export default function Admin({ tree }: { tree: Tree }) {
               </>
             )}
           </div>
-          <History
-            key={t.id + "-" + t.version}
-            task={t}
-            disabled={busy || dirty || saving || trashed}
-            restore={(v) => run(() => operate("revert", v))}
-          />
+          <div inert={busy || saving}>
+            <History
+              key={t.id + "-" + t.version}
+              task={t}
+              disabled={busy || dirty || saving || trashed}
+              restore={(v) => run(() => operate("revert", v))}
+            />
+          </div>
         </div>
       )}
       {trashed && (
@@ -645,7 +647,9 @@ export default function Admin({ tree }: { tree: Tree }) {
                     n = tree.numbers.find((y) => y.id === a?.parent);
                   return (
                     <option value={x.id} key={x.id}>
-                      {n?.direction} №{n?.pos} / {a?.name} / {x.name}
+                      {n?.direction} №{n?.pos} /{" "}
+                      {(a as { label?: string })?.label || a?.name}{" "}
+                      {a?.name === x.name ? "" : " / " + x.name}
                     </option>
                   );
                 })}

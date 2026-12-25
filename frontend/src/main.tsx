@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
-import { useEffect, useState, lazy, Suspense, Fragment } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import { api, params, type Tree, type Task } from "./api";
+import { Topics } from "./Topics";
 import { Card } from "./Card";
 import "./style.css";
 const Admin = lazy(() => import("./Admin"));
@@ -133,15 +134,8 @@ function App() {
           <p>Загрузка…</p>
         ) : id && item ? (
           <section className="single">
-            <a
-              href={href(
-                item.direction,
-                item.number,
-                item.topic,
-                item.prototype,
-              )}
-            >
-              ← №{item.num} · {item.theme} / {item.kind}
+            <a href={href(item.direction, item.number) + "&all=1"}>
+              ← №{item.num} · {item.title}
             </a>
             <Card t={item} />
           </section>
@@ -236,31 +230,11 @@ function App() {
                               </a>
                             ))}
                           </div>
-                          <h3>По теме</h3>
-                          {tree.topics
-                            .filter((x) => x.parent === number)
-                            .map((x) => (
-                              <div key={x.id}>
-                                <a
-                                  className="branch"
-                                  href={href(direction, number, x.id)}
-                                >
-                                  {x.name}
-                                  <small>{x.total}</small>
-                                </a>
-                                {tree.prototypes
-                                  .filter((y) => y.parent === x.id)
-                                  .map((y) => (
-                                    <a
-                                      className="branch indent"
-                                      key={y.id}
-                                      href={href(direction, number, x.id, y.id)}
-                                    >
-                                      {y.name} →
-                                    </a>
-                                  ))}
-                              </div>
-                            ))}
+                          <Topics
+                            tree={tree}
+                            number={row.id}
+                            direction={direction}
+                          />
                         </div>
                       )}
                     </div>
@@ -273,6 +247,7 @@ function App() {
                     ? "Результаты поиска"
                     : sources[collection] ||
                       p?.name ||
+                      (t as { label?: string })?.label ||
                       t?.name ||
                       n?.name ||
                       subject?.name}{" "}
@@ -330,18 +305,24 @@ function App() {
                 {prototype > 0 && (
                   <a href={"/admin?prototype=" + prototype}>Добавить задачу</a>
                 )}
-                {data.items.map((row, i) => (
-                  <Fragment key={row.id}>
-                    {data.items[i - 1]?.prototype !== row.prototype && (
-                      <h3>
-                        {direction === "all" &&
-                          tree.directions.find((d) => d.code === row.direction)
-                            ?.name + " · "}
-                        №{row.num} · {row.theme} / {row.kind}
-                      </h3>
-                    )}
-                    <Card t={row} />
-                  </Fragment>
+                {data.items.map((row) => (
+                  <Card
+                    key={row.id}
+                    t={row}
+                    context={
+                      number
+                        ? undefined
+                        : (direction === "all"
+                            ? tree.directions.find(
+                                (d) => d.code === row.direction,
+                              )?.name + " · "
+                            : "") +
+                          "№" +
+                          row.num +
+                          " · " +
+                          row.title
+                    }
+                  />
                 ))}
                 <div className="line">
                   {[-1, 1].map(
