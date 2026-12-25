@@ -1,7 +1,11 @@
 import { test, expect } from "@playwright/test";
 test("Каталог и постоянная ссылка", async ({ page }) => {
   await page.goto("/");
-  await page.getByText("1. Геометрия").click();
+  await page.getByText("Математика · Профиль").click();
+  await page.getByText("Геометрия", { exact: true }).click();
+  await page.getByText("Банк ФИПИ").click();
+  await expect(page.getByText(/Пока нет задач/)).toBeVisible();
+  await page.getByText(/Темы и источники/).click();
   await page.getByText("Катеты", { exact: false }).first().click();
   await page.reload();
   await expect(page.locator("article")).toHaveCount(20);
@@ -22,17 +26,19 @@ test("Каталог и постоянная ссылка", async ({ page }) => 
   await expect(page.locator("details[open]")).toHaveCount(0);
   await page.goBack();
   await expect(page.getByText("Задача №22")).toBeVisible();
+  await page.getByText(/Темы и источники/).click();
   await page.getByText("Пустая тема").click();
   await expect(
     page.getByText("Пока нет задач.", { exact: false }),
   ).toBeVisible();
-  await page.getByText("ЕГЭ · Математика · База").first().click();
+  await page.getByText("Предметы", { exact: true }).click();
+  await page.getByText("Математика · База").click();
   await expect(page).toHaveURL(/direction=base$/);
 });
 test("Ширина и клавиатура", async ({ page }) => {
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto("/");
+    await page.goto("/catalog?direction=profile&number=1&all=1");
     await expect(page.locator(".katex").first()).toBeVisible();
     await page.keyboard.press("Tab");
     expect(await page.evaluate(() => document.activeElement?.tagName)).toBe(
@@ -94,7 +100,7 @@ test("Пакет агентов создаёт единственный черн
 });
 test("Обрыв сети и повтор", async ({ page }) => {
   await page.route("**/api/v1/tasks?*", (route) => route.abort());
-  await page.goto("/");
+  await page.goto("/catalog?direction=profile&number=1&all=1");
   await expect(page.getByRole("alert")).toBeVisible();
   await page.unroute("**/api/v1/tasks?*");
   await page.getByText("Повторить").click();
@@ -102,7 +108,7 @@ test("Обрыв сети и повтор", async ({ page }) => {
 });
 test("Ссылка открывается отдельно", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
+  await page.goto("/catalog?direction=profile&number=1&all=1");
   await page.locator("article").nth(1).getByText("Скопировать ссылку").click();
   await expect(page.getByText("Скопировано")).toBeVisible();
   const url = await page.evaluate(() => navigator.clipboard.readText());

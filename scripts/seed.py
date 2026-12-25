@@ -14,7 +14,36 @@ if conninfo_to_dict(os.environ["DATABASE_URL"])["host"] not in (
 ):
     raise SystemExit("Только локальная база")
 catalog = json.loads((root / "data/2027.json").read_text(encoding="utf-8-sig"))
+examples_extra = json.loads(
+    (root / "data/geometry.json").read_text(encoding="utf-8-sig")
+)
+
+
+def add_example(c, prototype, example):
+    if c.execute("select 1 from tasks where prototype=%s", (prototype,)).fetchone():
+        return
+    body, answer, solution, *reference = example
+    record = Record(
+        prototype=prototype,
+        body=body,
+        answer=answer,
+        solution=solution,
+        year="2026",
+        difficulty=1,
+        original=True,
+        source="Bank Service · авторский пример",
+        note="Учебный пример, составленный ИИ для каталога",
+    )
+    if reference:
+        record.source, record.link, record.tags = reference
+        record.note = "Авторская формулировка и решение с новыми данными. Ссылка ведёт на прототип."
+    item = save(c, record)
+    record.version = 1
+    save(c, record, item["id"], "publish")
+
+
 with pool().connection() as c:
+    c.execute("select pg_advisory_xact_lock(hashtext('bank.seed'))")
     for code, rows in catalog.items():
         for i, (title, theme, kind) in enumerate(rows, 1):
             n = c.execute(
@@ -49,6 +78,43 @@ with pool().connection() as c:
                     item = save(c, r)
                     r.version = 1
                     save(c, r, item["id"], "publish")
+
+    examples = json.loads((root / "data/examples.json").read_text(encoding="utf-8-sig"))
+    for code, rows in examples.items():
+        assert len(rows) == len(catalog[code])
+        for pos, example in enumerate(rows, 1):
+            if not example:
+                continue
+            title, theme, kind = catalog[code][pos - 1]
+            path = c.execute(
+                "select prototype from paths where direction=%s and num=%s and title=%s and theme=%s and kind=%s",
+                (code, pos, title, theme, kind),
+            ).fetchone()
+            if not path:
+                continue
+            add_example(c, path["prototype"], example)
+    for theme, kind, example in examples_extra:
+        branch = c.execute(
+            "select number from paths where direction='profile' and num=1 and title='Планиметрия' limit 1"
+        ).fetchone()
+        if not branch:
+            continue
+        parent = branch["number"]
+        c.execute(
+            "insert into topics(parent,pos,name) values(%s,%s,%s) on conflict do nothing",
+            (parent, 2 + examples_extra.index([theme, kind, example]), theme),
+        )
+        t = c.execute(
+            "select id from topics where parent=%s and name=%s", (parent, theme)
+        ).fetchone()["id"]
+        c.execute(
+            "insert into prototypes(parent,pos,name) values(%s,1,%s) on conflict do nothing",
+            (t, kind),
+        )
+        prototype = c.execute(
+            "select id from prototypes where parent=%s and name=%s", (t, kind)
+        ).fetchone()["id"]
+        add_example(c, prototype, example)
     print(
         c.execute("select count(*) numbers from numbers").fetchone(),
         c.execute("select count(*) tasks from tasks").fetchone(),

@@ -350,3 +350,111 @@ output {
     padding: 12px;
   }
 }
+.picker {
+  max-width: 980px;
+  margin: 12px auto 60px;
+}
+.trail {
+  margin: 0 0 24px;
+  color: var(--dim);
+}
+.trail a {
+  margin-right: 6px;
+}
+.picker h2 {
+  margin: 28px 0 14px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 12px;
+}
+.choices a,
+.unit {
+  background: var(--paper);
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+}
+.choices a,
+.unit > a {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 14px;
+  font-size: 16px;
+}
+.subjects a {
+  min-height: 110px;
+  color: var(--fg);
+}
+.subjects span,
+.unit span {
+  flex: 1;
+}
+.subjects small {
+  display: block;
+  margin-top: 6px;
+}
+.subjects b,
+.unit b {
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  height: 44px;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 10px;
+}
+.subjects b {
+  font-size: 23px;
+}
+.unit {
+  margin-bottom: 10px;
+  overflow: hidden;
+  scroll-margin-top: 16px;
+}
+.unit > a {
+  color: var(--fg);
+}
+.unit > a:hover,
+.unit > a[aria-expanded="true"],
+.choices a:hover {
+  background: var(--tint);
+  text-decoration: none;
+}
+.inside {
+  padding: 20px;
+}
+.inside .choices a {
+  font-size: 14px;
+  padding: 12px;
+  background: var(--bg);
+}
+.inside .choices a:hover {
+  border-color: var(--accent);
+}
+.inside .indent {
+  margin: 0 0 8px 14px;
+  color: var(--accent);
+  width: calc(100% - 14px);
+  font-weight: 500;
+}
+.picker article {
+  margin-top: 16px;
+}
+@media (max-width: 550px) {
+  .unit > a {
+    padding: 10px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .inside {
+    padding: 12px;
+  }
+  .subjects a {
+    min-height: 82px;
+  }
+  .picker {
+    overflow-wrap: anywhere;
+  }
+}

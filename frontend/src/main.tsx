@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useState, lazy, Suspense, Fragment } from "react";
-import { api, params, type Tree, type Task, type NodeRow } from "./api";
+import { api, params, type Tree, type Task } from "./api";
 import { Card } from "./Card";
 import "./style.css";
 const Admin = lazy(() => import("./Admin"));
@@ -17,12 +17,29 @@ function href(d: string, n?: number, t?: number, p?: number) {
     "/catalog?" + params({ direction: d, number: n, topic: t, prototype: p })
   );
 }
+const chosen = query.has("direction") || !!id || !!query.get("q");
+const collection = query.get("collection") || "";
+const showFeed = !!(
+  topic ||
+  prototype ||
+  collection ||
+  query.has("all") ||
+  query.get("q") ||
+  query.has("page")
+);
+const all = href(direction, number) + "&all=1";
+const sources: Record<string, string> = {
+  past: (direction.startsWith("oge") ? "ОГЭ" : "ЕГЭ") + " прошлых лет",
+  fipi: "Банк ФИПИ",
+  book: "Сборники",
+  statgrad: "СтатГрад и ЕГКР",
+  author: "Авторские задачи",
+};
 function App() {
   const [dark, toggle] = useState(localStorage.theme === "dark"),
     [tree, setTree] = useState<Tree>(),
     [data, setData] = useState<{ items: Task[]; total: number }>(),
-    [error, fail] = useState(""),
-    [menu, open] = useState(false);
+    [error, fail] = useState("");
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     localStorage.theme = document.documentElement.dataset.theme;
@@ -32,6 +49,10 @@ function App() {
       .then(setTree)
       .catch((e) => fail(e.message));
     if (admin) return;
+    if (!id && !showFeed) {
+      setData({ items: [], total: 0 });
+      return;
+    }
     const load = id
       ? api<Task>("/tasks/" + id).then((t) => ({ items: [t], total: 1 }))
       : api<{ items: Task[]; total: number }>(
@@ -41,6 +62,8 @@ function App() {
   }, []);
   useEffect(() => {
     if (!tree || !data || id) return;
+    if (location.hash.startsWith("#unit"))
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
     const key = "scroll" + location.search;
     if (
       (
@@ -61,18 +84,7 @@ function App() {
     n = tree?.numbers.find((r) => r.id === number),
     t = tree?.topics.find((r) => r.id === topic),
     p = tree?.prototypes.find((r) => r.id === prototype);
-  function branch(row: NodeRow, url: string, active: boolean, label: string) {
-    return (
-      <a
-        className="branch"
-        aria-current={active ? "page" : undefined}
-        href={url + "#feed"}
-      >
-        {label}
-        <small>{row.total}</small>
-      </a>
-    );
-  }
+  const subject = tree?.directions.find((d) => d.code === direction);
   return (
     <>
       <header>
@@ -129,93 +141,166 @@ function App() {
             <Card t={item} />
           </section>
         ) : (
-          <>
-            <nav>
-              {tree.directions.map((d) => (
-                <a
-                  key={d.code}
-                  aria-current={direction === d.code ? "page" : undefined}
-                  href={href(d.code)}
-                >
-                  {d.name} <small>{d.total}</small>
-                </a>
-              ))}
-            </nav>
-            <div className="layout">
-              <button
-                className="mobile"
-                aria-expanded={menu}
-                onClick={() => open(!menu)}
-              >
-                Выбрать тему
-              </button>
-              <aside className={menu ? "visible" : ""}>
-                <h2>Задания</h2>
+          <section className="picker">
+            <div className="trail">
+              <a href="/">Предметы</a>
+              {chosen && (
+                <>
+                  {" "}
+                  / <a href={href(direction)}>{subject?.name}</a>
+                </>
+              )}
+              {n && (
+                <>
+                  {" "}
+                  /{" "}
+                  <a href={href(direction, number) + "#unit" + number}>
+                    №{n.pos}. {n.name}
+                  </a>
+                </>
+              )}
+            </div>
+            {!chosen ? (
+              <>
+                <h1>Выберите предмет</h1>
+                {["ЕГЭ", "ОГЭ"].map((exam) => (
+                  <section key={exam}>
+                    <h2>{exam}</h2>
+                    <div className="choices subjects">
+                      {tree.directions
+                        .filter((d) => d.name.startsWith(exam))
+                        .map((d) => (
+                          <a key={d.code} href={href(d.code)}>
+                            <b>{d.name.includes("Информатика") ? "01" : "∑"}</b>
+                            <span>
+                              {d.name.slice(6)}
+                              <small>
+                                {d.total}{" "}
+                                {d.total % 10 === 1 && d.total % 100 !== 11
+                                  ? "задача"
+                                  : d.total % 10 >= 2 &&
+                                      d.total % 10 <= 4 &&
+                                      !(
+                                        d.total % 100 >= 12 &&
+                                        d.total % 100 <= 14
+                                      )
+                                    ? "задачи"
+                                    : "задач"}
+                              </small>
+                            </span>
+                            ↗
+                          </a>
+                        ))}
+                    </div>
+                  </section>
+                ))}
+              </>
+            ) : !showFeed ? (
+              <>
+                <h1>{subject?.name}</h1>
+                <h2>Выберите задание</h2>
                 {tree.numbers
-                  .filter((r) => r.direction === direction)
-                  .map((r) => (
-                    <div key={r.id}>
-                      {branch(
-                        r,
-                        href(direction, r.id),
-                        number === r.id && !topic,
-                        r.pos + ". " + r.name,
+                  .filter((x) => x.direction === direction)
+                  .map((row) => (
+                    <div className="unit" key={row.id}>
+                      <a
+                        id={"unit" + row.id}
+                        aria-expanded={number === row.id}
+                        href={
+                          href(
+                            direction,
+                            number === row.id ? undefined : row.id,
+                          ) +
+                          "#unit" +
+                          row.id
+                        }
+                      >
+                        <b>№{row.pos}</b>
+                        <span>{row.name}</span>
+                        <small>{row.total}</small>
+                        {number === row.id ? "−" : "+"}
+                      </a>
+                      {number === row.id && (
+                        <div className="inside">
+                          <a href={all}>Все задачи №{row.pos} →</a>
+                          <h3>По источнику</h3>
+                          <div className="choices">
+                            {Object.entries(sources).map(([key, title]) => (
+                              <a key={key} href={all + "&collection=" + key}>
+                                {title} →
+                              </a>
+                            ))}
+                          </div>
+                          <h3>По теме</h3>
+                          {tree.topics
+                            .filter((x) => x.parent === number)
+                            .map((x) => (
+                              <div key={x.id}>
+                                <a
+                                  className="branch"
+                                  href={href(direction, number, x.id)}
+                                >
+                                  {x.name}
+                                  <small>{x.total}</small>
+                                </a>
+                                {tree.prototypes
+                                  .filter((y) => y.parent === x.id)
+                                  .map((y) => (
+                                    <a
+                                      className="branch indent"
+                                      key={y.id}
+                                      href={href(direction, number, x.id, y.id)}
+                                    >
+                                      {y.name} →
+                                    </a>
+                                  ))}
+                              </div>
+                            ))}
+                        </div>
                       )}
-                      {number === r.id &&
-                        tree.topics
-                          .filter((x) => x.parent === r.id)
-                          .map((x) => (
-                            <div className="indent" key={x.id}>
-                              {branch(
-                                x,
-                                href(direction, number, x.id),
-                                topic === x.id && !prototype,
-                                x.name,
-                              )}
-                              {tree.prototypes
-                                .filter((y) => y.parent === x.id)
-                                .map((y) => (
-                                  <div className="indent" key={y.id}>
-                                    {branch(
-                                      y,
-                                      href(direction, number, x.id, y.id),
-                                      prototype === y.id,
-                                      y.name,
-                                    )}
-                                  </div>
-                                ))}
-                            </div>
-                          ))}
                     </div>
                   ))}
-              </aside>
+              </>
+            ) : (
               <section>
-                <small>
-                  {n ? (
-                    <a href={href(direction, number)}>
-                      Все задания №{n.pos} · {n.name}
-                    </a>
-                  ) : (
-                    "Каталог заданий"
-                  )}{" "}
-                  {t && " / " + t.name}
-                </small>
-                <h1 id="feed" tabIndex={-1}>
+                <h1 id="feed">
                   {query.get("q")
                     ? "Результаты поиска"
-                    : p?.name ||
+                    : sources[collection] ||
+                      p?.name ||
                       t?.name ||
                       n?.name ||
-                      tree.directions.find((d) => d.code === direction)
-                        ?.name}{" "}
+                      subject?.name}{" "}
                   <small>{data.total}</small>
                 </h1>
+                {n && (
+                  <div className="line">
+                    <a href={href(direction, number) + "#unit" + number}>
+                      ← Темы и источники
+                    </a>
+                    <a href={all}>Все задачи №{n.pos}</a>
+                  </div>
+                )}
                 {!data.total && (
                   <article>
                     Пока нет задач.{" "}
-                    <a href={href(direction, topic ? number : undefined)}>
-                      Назад к {topic ? "номеру" : "направлению"}
-                    </a>
+                    {collection === "fipi" && (
+                      <a
+                        target="_blank"
+                        rel="noreferrer"
+                        href={
+                          "https://fipi.ru/" +
+                          (direction.startsWith("oge") ? "oge" : "ege") +
+                          "/otkrytyy-bank-zadaniy-" +
+                          (direction.startsWith("oge") ? "oge" : "ege")
+                        }
+                      >
+                        Открыть банк ФИПИ ↗
+                      </a>
+                    )}{" "}
+                    {n && (
+                      <a href={all + "&collection=author"}>Авторские задачи</a>
+                    )}
                   </article>
                 )}
                 {prototype > 0 && (
@@ -255,8 +340,8 @@ function App() {
                   )}
                 </div>
               </section>
-            </div>
-          </>
+            )}
+          </section>
         )}
       </main>
     </>
