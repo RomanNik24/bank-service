@@ -93,7 +93,7 @@ export function Card({
           {preview ? "Предпросмотр" : <a href={url}>Задача №{t.id}</a>}
         </strong>
         <span className={"level l" + t.difficulty}>{levels[t.difficulty]}</span>
-        <small>{t.year}</small>
+        <small>{t.tags.includes("Подготовка") ? "Подготовка к ЕГЭ " : ""}{t.year}</small>
         {t.status === "archived" && <small>Архив</small>}
         {!preview && (
           <button
