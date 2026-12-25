@@ -3,10 +3,14 @@ test("Каталог и постоянная ссылка", async ({ page }) => 
   await page.goto("/");
   await page.getByText("Математика · Профиль").click();
   await page.getByText("Геометрия", { exact: true }).click();
-  await page.getByText("Банк ФИПИ").click();
+  await page.getByRole("link", { name: "Банк ФИПИ →", exact: true }).click();
   await expect(page.getByText(/Пока нет задач/)).toBeVisible();
   await page.getByText(/Темы и источники/).click();
-  await page.getByText("Катеты", { exact: false }).first().click();
+  await expect(page.locator('a[href*="shkolkovo"]')).toHaveCount(0);
+  await page.locator(".topic-links a").first().click();
+  await expect(page.locator("article")).toHaveCount(20);
+  await page.getByText(/Темы и источники/).click();
+  await page.getByText("Все задачи №1", { exact: false }).first().click();
   await page.reload();
   await expect(page.locator("article")).toHaveCount(20);
   await page
@@ -27,10 +31,9 @@ test("Каталог и постоянная ссылка", async ({ page }) => 
   await page.goBack();
   await expect(page.getByText("Задача №22")).toBeVisible();
   await page.getByText(/Темы и источники/).click();
+  await page.getByText(/Темы без задач/).click();
   await page.getByText("Пустая тема").click();
-  await expect(
-    page.getByText("Пока нет задач.", { exact: false }),
-  ).toBeVisible();
+  await expect(page.getByText(/Пока нет задач/)).toBeVisible();
   await page.getByText("Предметы", { exact: true }).click();
   await page.getByText("Математика · База").click();
   await expect(page).toHaveURL(/direction=base$/);

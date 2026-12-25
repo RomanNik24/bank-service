@@ -1,0 +1,3454 @@
+{
+  "profile": {
+    "1": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7780",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7772",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/6848",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7767",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/10973",
+        "source": true
+      },
+      {
+        "title": "Треугольники общего вида",
+        "existing": "Биссектриса треугольника",
+        "url": "https://3.shkolkovo.online/catalog/10824"
+      },
+      {
+        "title": "Равнобедренный треугольник",
+        "existing": "Равнобедренный треугольник",
+        "url": "https://3.shkolkovo.online/catalog/10825"
+      },
+      {
+        "title": "Прямоугольный треугольник и теорема Пифагора",
+        "existing": "Треугольники",
+        "url": "https://3.shkolkovo.online/catalog/10823"
+      },
+      {
+        "title": "Решение треугольника с помощью тригонометрии",
+        "url": "https://3.shkolkovo.online/catalog/10826"
+      },
+      {
+        "title": "Подобные треугольники",
+        "existing": "Подобие",
+        "url": "https://3.shkolkovo.online/catalog/140"
+      },
+      {
+        "title": "Площадь и периметр треугольника",
+        "url": "https://3.shkolkovo.online/catalog/134"
+      },
+      {
+        "title": "Параллелограмм и его свойства",
+        "existing": "Параллелограмм",
+        "url": "https://3.shkolkovo.online/catalog/48"
+      },
+      {
+        "title": "Параллелограмм и свойство его биссектрисы",
+        "url": "https://3.shkolkovo.online/catalog/47"
+      },
+      {
+        "title": "Прямоугольник и его свойства",
+        "url": "https://3.shkolkovo.online/catalog/46"
+      },
+      {
+        "title": "Ромб и его свойства",
+        "existing": "Ромб",
+        "url": "https://3.shkolkovo.online/catalog/45"
+      },
+      {
+        "title": "Квадрат и его свойства",
+        "url": "https://3.shkolkovo.online/catalog/44"
+      },
+      {
+        "title": "Трапеция и ее свойства",
+        "existing": "Трапеция",
+        "url": "https://3.shkolkovo.online/catalog/43"
+      },
+      {
+        "title": "Равнобедренная трапеция",
+        "url": "https://3.shkolkovo.online/catalog/42"
+      },
+      {
+        "title": "Центральные и вписанные углы",
+        "url": "https://3.shkolkovo.online/catalog/63"
+      },
+      {
+        "title": "Углы, образованные хордами, секущими, касательными",
+        "url": "https://3.shkolkovo.online/catalog/62"
+      },
+      {
+        "title": "Хорды, секущие, касательные",
+        "existing": "Окружности",
+        "url": "https://3.shkolkovo.online/catalog/61"
+      },
+      {
+        "title": "Окружность, описанная около многоугольника",
+        "url": "https://3.shkolkovo.online/catalog/60"
+      },
+      {
+        "title": "Окружность, вписанная в многоугольник или угол",
+        "url": "https://3.shkolkovo.online/catalog/59"
+      },
+      {
+        "title": "Длина окружности и площадь круга",
+        "url": "https://3.shkolkovo.online/catalog/33"
+      },
+      {
+        "title": "Правильный шестиугольник и его свойства",
+        "url": "https://3.shkolkovo.online/catalog/57"
+      },
+      {
+        "title": "Теорема синусов и теорема косинусов",
+        "url": "https://3.shkolkovo.online/catalog/58"
+      },
+      {
+        "title": "Внешние углы многоугольника и тригонометрия",
+        "url": "https://3.shkolkovo.online/catalog/143"
+      }
+    ],
+    "2": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7781",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7773",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/6761",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7768",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11053",
+        "source": true
+      },
+      {
+        "title": "Операции над векторами и координатами",
+        "url": "https://3.shkolkovo.online/catalog/6385"
+      },
+      {
+        "title": "Длина вектора",
+        "url": "https://3.shkolkovo.online/catalog/6383"
+      },
+      {
+        "title": "Скалярное произведение векторов",
+        "existing": "Координаты",
+        "url": "https://3.shkolkovo.online/catalog/6382"
+      }
+    ],
+    "3": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7782",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7775",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/7774",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7769",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11054",
+        "source": true
+      },
+      {
+        "title": "Теорема о трех перпендикулярах",
+        "url": "https://3.shkolkovo.online/catalog/84"
+      },
+      {
+        "title": "Угол между прямыми",
+        "url": "https://3.shkolkovo.online/catalog/148"
+      },
+      {
+        "title": "Угол между прямой и плоскостью",
+        "url": "https://3.shkolkovo.online/catalog/83"
+      },
+      {
+        "title": "Угол между плоскостями и двугранный угол",
+        "url": "https://3.shkolkovo.online/catalog/82"
+      },
+      {
+        "title": "Пирамида",
+        "url": "https://3.shkolkovo.online/catalog/81"
+      },
+      {
+        "title": "Правильная и прямоугольная пирамиды",
+        "url": "https://3.shkolkovo.online/catalog/80"
+      },
+      {
+        "title": "Призма",
+        "url": "https://3.shkolkovo.online/catalog/79"
+      },
+      {
+        "title": "Правильная и прямая призмы",
+        "existing": "Многогранники",
+        "url": "https://3.shkolkovo.online/catalog/78"
+      },
+      {
+        "title": "Параллелепипед как частный случай призмы",
+        "url": "https://3.shkolkovo.online/catalog/77"
+      },
+      {
+        "title": "Прямоугольный параллелепипед",
+        "url": "https://3.shkolkovo.online/catalog/76"
+      },
+      {
+        "title": "Куб как частный случай прямоугольного параллелепипеда",
+        "url": "https://3.shkolkovo.online/catalog/75"
+      },
+      {
+        "title": "Конус",
+        "url": "https://3.shkolkovo.online/catalog/74"
+      },
+      {
+        "title": "Цилиндр",
+        "url": "https://3.shkolkovo.online/catalog/73"
+      },
+      {
+        "title": "Сфера и шар",
+        "url": "https://3.shkolkovo.online/catalog/72"
+      },
+      {
+        "title": "Комбинированные тела: их объемы и площади поверхностей",
+        "url": "https://3.shkolkovo.online/catalog/70"
+      },
+      {
+        "title": "Отношение площадей поверхностей и отношение объемов тел",
+        "url": "https://3.shkolkovo.online/catalog/205"
+      },
+      {
+        "title": "Вписанные и описанные тела",
+        "url": "https://3.shkolkovo.online/catalog/71"
+      }
+    ],
+    "4": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7783",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7776",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/7778",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7770",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11055",
+        "source": true
+      },
+      {
+        "title": "Вероятность как отношение \"подходящих\" исходов ко всем исходам",
+        "existing": "Равновозможные исходы",
+        "url": "https://3.shkolkovo.online/catalog/138"
+      },
+      {
+        "title": "Сумма вероятностей несовместных событий",
+        "url": "https://3.shkolkovo.online/catalog/50"
+      },
+      {
+        "title": "Сумма вероятностей совместных событий",
+        "url": "https://3.shkolkovo.online/catalog/37"
+      },
+      {
+        "title": "Произведение вероятностей независимых событий",
+        "url": "https://3.shkolkovo.online/catalog/49"
+      }
+    ],
+    "5": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7784",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7777",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/6776",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7771",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11056",
+        "source": true
+      },
+      {
+        "title": "Умножение вероятностей вдоль цепочки событий",
+        "existing": "Независимые события",
+        "url": "https://3.shkolkovo.online/catalog/3334"
+      },
+      {
+        "title": "Условная вероятность",
+        "url": "https://3.shkolkovo.online/catalog/1647"
+      },
+      {
+        "title": "Комбинаторика",
+        "url": "https://3.shkolkovo.online/catalog/3335"
+      },
+      {
+        "title": "Задачи повышенного уровня сложности",
+        "url": "https://3.shkolkovo.online/catalog/36"
+      }
+    ],
+    "6": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7785",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7787",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/7779",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7786",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11057",
+        "source": true
+      },
+      {
+        "title": "Линейные и квадратные уравнения",
+        "url": "https://3.shkolkovo.online/catalog/55"
+      },
+      {
+        "title": "Кубические уравнения",
+        "url": "https://3.shkolkovo.online/catalog/54"
+      },
+      {
+        "title": "Рациональные уравнения",
+        "url": "https://3.shkolkovo.online/catalog/53"
+      },
+      {
+        "title": "Иррациональные уравнения (со знаком корня)",
+        "url": "https://3.shkolkovo.online/catalog/52"
+      },
+      {
+        "title": "Показательные уравнения (с неизвестной в показателе степени)",
+        "existing": "Показательные",
+        "url": "https://3.shkolkovo.online/catalog/51"
+      },
+      {
+        "title": "Логарифмические уравнения",
+        "url": "https://3.shkolkovo.online/catalog/39"
+      },
+      {
+        "title": "Тригонометрические уравнения",
+        "url": "https://3.shkolkovo.online/catalog/38"
+      },
+      {
+        "title": "Уравнения с модулем",
+        "url": "https://3.shkolkovo.online/catalog/3631"
+      },
+      {
+        "title": "Задачи повышенного уровня сложности",
+        "url": "https://3.shkolkovo.online/catalog/3336"
+      }
+    ],
+    "7": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7788",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7789",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/7790",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7791",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11058",
+        "source": true
+      },
+      {
+        "title": "Числовые дробные выражения",
+        "url": "https://3.shkolkovo.online/catalog/149"
+      },
+      {
+        "title": "Буквенные дробные выражения",
+        "url": "https://3.shkolkovo.online/catalog/94"
+      },
+      {
+        "title": "Числовые степенные выражения",
+        "existing": "Степени",
+        "url": "https://3.shkolkovo.online/catalog/91"
+      },
+      {
+        "title": "Буквенные степенные выражения",
+        "url": "https://3.shkolkovo.online/catalog/90"
+      },
+      {
+        "title": "Числовые иррациональные выражения",
+        "url": "https://3.shkolkovo.online/catalog/93"
+      },
+      {
+        "title": "Буквенные иррациональные выражения",
+        "url": "https://3.shkolkovo.online/catalog/92"
+      },
+      {
+        "title": "Числовые логарифмические выражения",
+        "url": "https://3.shkolkovo.online/catalog/89"
+      },
+      {
+        "title": "Буквенные логарифмические выражения",
+        "url": "https://3.shkolkovo.online/catalog/88"
+      },
+      {
+        "title": "Числовые тригонометрические выражения",
+        "url": "https://3.shkolkovo.online/catalog/87"
+      },
+      {
+        "title": "Буквенные тригонометрические выражения",
+        "url": "https://3.shkolkovo.online/catalog/86"
+      },
+      {
+        "title": "Выражения с функциями",
+        "url": "https://3.shkolkovo.online/catalog/2006"
+      }
+    ],
+    "8": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7792",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7797",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/6775",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7798",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11059",
+        "source": true
+      },
+      {
+        "title": "Угловой коэффициент и угол наклона прямой",
+        "existing": "Касательная",
+        "url": "https://3.shkolkovo.online/catalog/147"
+      },
+      {
+        "title": "Производная в точке касания как тангенс угла наклона касательной",
+        "url": "https://3.shkolkovo.online/catalog/145"
+      },
+      {
+        "title": "Производная в точке касания как угловой коэффициент касательной",
+        "url": "https://3.shkolkovo.online/catalog/146"
+      },
+      {
+        "title": "Расчет касания двух графиков",
+        "url": "https://3.shkolkovo.online/catalog/3677"
+      },
+      {
+        "title": "Производная и возрастание/убывание функции",
+        "url": "https://3.shkolkovo.online/catalog/68"
+      },
+      {
+        "title": "Производная и точки экстремума функции",
+        "url": "https://3.shkolkovo.online/catalog/67"
+      },
+      {
+        "title": "Производная и скорость/ускорение материальной точки",
+        "url": "https://3.shkolkovo.online/catalog/66"
+      },
+      {
+        "title": "Первообразная и площадь под кривой",
+        "url": "https://3.shkolkovo.online/catalog/65"
+      }
+    ],
+    "9": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7793",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7799",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/6774",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7800",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11060",
+        "source": true
+      },
+      {
+        "title": "Задачи, сводящиеся к вычислениям и рациональным моделям",
+        "existing": "Формулы",
+        "url": "https://3.shkolkovo.online/catalog/14379"
+      },
+      {
+        "title": "Задачи, сводящиеся к квадратным моделям",
+        "url": "https://3.shkolkovo.online/catalog/14380"
+      },
+      {
+        "title": "Задачи, сводящиеся к иррациональным моделям",
+        "url": "https://3.shkolkovo.online/catalog/14381"
+      },
+      {
+        "title": "Задачи, сводящиеся к степенным моделям",
+        "url": "https://3.shkolkovo.online/catalog/14382"
+      },
+      {
+        "title": "Задачи, сводящиеся к показательным моделям",
+        "url": "https://3.shkolkovo.online/catalog/14383"
+      },
+      {
+        "title": "Задачи, сводящиеся к логарифмическим моделям",
+        "url": "https://3.shkolkovo.online/catalog/14384"
+      },
+      {
+        "title": "Задачи, сводящиеся к тригонометрическим моделям",
+        "url": "https://3.shkolkovo.online/catalog/14385"
+      }
+    ],
+    "10": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7794",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7801",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/6777",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7802",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11061",
+        "source": true
+      },
+      {
+        "title": "Задачи на прямолинейное движение",
+        "existing": "Движение",
+        "url": "https://3.shkolkovo.online/catalog/151"
+      },
+      {
+        "title": "Задачи на круговое движение",
+        "url": "https://3.shkolkovo.online/catalog/100"
+      },
+      {
+        "title": "Задачи на движение по воде",
+        "url": "https://3.shkolkovo.online/catalog/99"
+      },
+      {
+        "title": "Задачи на работу и производительность",
+        "url": "https://3.shkolkovo.online/catalog/96"
+      },
+      {
+        "title": "Задачи на проценты",
+        "url": "https://3.shkolkovo.online/catalog/98"
+      },
+      {
+        "title": "Задачи на растворы, смеси и сплавы",
+        "url": "https://3.shkolkovo.online/catalog/97"
+      },
+      {
+        "title": "Задачи на прогрессии",
+        "url": "https://3.shkolkovo.online/catalog/3185"
+      },
+      {
+        "title": "Задачи повышенного уровня сложности",
+        "url": "https://3.shkolkovo.online/catalog/95"
+      }
+    ],
+    "11": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7795",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7803",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/6778",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7804",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11062",
+        "source": true
+      },
+      {
+        "title": "Графики линейных функций (прямые)",
+        "existing": "Функции",
+        "url": "https://3.shkolkovo.online/catalog/1871"
+      },
+      {
+        "title": "Графики квадратичных функций (параболы)",
+        "url": "https://3.shkolkovo.online/catalog/2419"
+      },
+      {
+        "title": "График квадратного корня",
+        "url": "https://3.shkolkovo.online/catalog/1649"
+      },
+      {
+        "title": "График обратной пропорциональности (гипербола)",
+        "url": "https://3.shkolkovo.online/catalog/3180"
+      },
+      {
+        "title": "Комбинации прямой и графика другой функции",
+        "url": "https://3.shkolkovo.online/catalog/7882"
+      },
+      {
+        "title": "График показательной функции (экспонента)",
+        "url": "https://3.shkolkovo.online/catalog/3182"
+      },
+      {
+        "title": "График логарифмической функции",
+        "url": "https://3.shkolkovo.online/catalog/3183"
+      },
+      {
+        "title": "График модуля",
+        "url": "https://3.shkolkovo.online/catalog/3181"
+      },
+      {
+        "title": "Графики тригонометрических функций",
+        "url": "https://3.shkolkovo.online/catalog/2420"
+      },
+      {
+        "title": "Сложные комбинации нескольких графиков",
+        "url": "https://3.shkolkovo.online/catalog/1868"
+      }
+    ],
+    "12": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/7796",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7805",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/7806",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7807",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11063",
+        "source": true
+      },
+      {
+        "title": "Поиск точек экстремума у элементарных функций",
+        "url": "https://3.shkolkovo.online/catalog/111"
+      },
+      {
+        "title": "Поиск точек экстремума у сложных функций",
+        "url": "https://3.shkolkovo.online/catalog/108"
+      },
+      {
+        "title": "Поиск точек экстремума у произведения",
+        "url": "https://3.shkolkovo.online/catalog/110"
+      },
+      {
+        "title": "Поиск точек экстремума у частного",
+        "url": "https://3.shkolkovo.online/catalog/109"
+      },
+      {
+        "title": "Поиск точек экстремума у функций с тригонометрией",
+        "url": "https://3.shkolkovo.online/catalog/3296"
+      },
+      {
+        "title": "Поиск точек экстремума у смешанных функций",
+        "url": "https://3.shkolkovo.online/catalog/107"
+      },
+      {
+        "title": "Поиск наибольшего/наименьшего значения у элементарных функций",
+        "existing": "Исследование функций",
+        "url": "https://3.shkolkovo.online/catalog/106"
+      },
+      {
+        "title": "Поиск наибольшего/наименьшего значения у сложных функций",
+        "url": "https://3.shkolkovo.online/catalog/103"
+      },
+      {
+        "title": "Поиск наибольшего/наименьшего значения у произведения",
+        "url": "https://3.shkolkovo.online/catalog/105"
+      },
+      {
+        "title": "Поиск наибольшего/наименьшего значения у частного",
+        "url": "https://3.shkolkovo.online/catalog/104"
+      },
+      {
+        "title": "Поиск наибольшего/наименьшего значения у функций с тригонометрией",
+        "url": "https://3.shkolkovo.online/catalog/3298"
+      },
+      {
+        "title": "Поиск наибольшего/наименьшего значения у смешанных функций",
+        "url": "https://3.shkolkovo.online/catalog/102"
+      },
+      {
+        "title": "Нетипичные задачи",
+        "url": "https://3.shkolkovo.online/catalog/101"
+      }
+    ],
+    "13": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/112",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7808",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/4153",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7815",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11064",
+        "source": true
+      },
+      {
+        "title": "Тригонометрические: разложение на множители",
+        "url": "https://3.shkolkovo.online/catalog/154"
+      },
+      {
+        "title": "Тригонометрические: сведение к квадратному или кубическому уравнению",
+        "url": "https://3.shkolkovo.online/catalog/153"
+      },
+      {
+        "title": "Тригонометрические: сведение к однородному уравнению",
+        "url": "https://3.shkolkovo.online/catalog/152"
+      },
+      {
+        "title": "Тригонометрические: сведение к неоднородному линейному уравнению (на формулу вспомогательного угла)",
+        "url": "https://3.shkolkovo.online/catalog/121"
+      },
+      {
+        "title": "Тригонометрические: на формулы сокращенного умножения",
+        "url": "https://3.shkolkovo.online/catalog/120"
+      },
+      {
+        "title": "Показательные: сведение к квадратному или кубическому уравнению",
+        "url": "https://3.shkolkovo.online/catalog/3562"
+      },
+      {
+        "title": "Логарифмические: сведение к простейшему уравнению",
+        "url": "https://3.shkolkovo.online/catalog/118"
+      },
+      {
+        "title": "Логарифмические: сведение к квадратному или кубическому уравнению",
+        "url": "https://3.shkolkovo.online/catalog/116"
+      },
+      {
+        "title": "Тригоном./показат./логарифм.: иррациональные или модульные уравнения",
+        "url": "https://3.shkolkovo.online/catalog/3933"
+      },
+      {
+        "title": "Тригонометрические/показательные/логарифмические: смешанного типа",
+        "url": "https://3.shkolkovo.online/catalog/115"
+      },
+      {
+        "title": "Уравнения на метод оценки",
+        "url": "https://3.shkolkovo.online/catalog/3563"
+      },
+      {
+        "title": "Уравнения, решаемые различными методами",
+        "url": "https://3.shkolkovo.online/catalog/113"
+      }
+    ],
+    "14": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/155",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7809",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/4148",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7816",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11036",
+        "source": true
+      },
+      {
+        "title": "Задачи формата ЕГЭ на многогранники. Пирамида, призма",
+        "url": "https://3.shkolkovo.online/catalog/156"
+      },
+      {
+        "title": "Задачи формата ЕГЭ на тела вращения. Шар, цилиндр, конус",
+        "url": "https://3.shkolkovo.online/catalog/2324"
+      },
+      {
+        "title": "Аксиомы. Доказательство базовых фактов",
+        "url": "https://3.shkolkovo.online/catalog/3533"
+      },
+      {
+        "title": "Параллельность. Доказательство базовых фактов",
+        "url": "https://3.shkolkovo.online/catalog/3531"
+      },
+      {
+        "title": "Перпендикулярность. Доказательство базовых фактов",
+        "url": "https://3.shkolkovo.online/catalog/3532"
+      },
+      {
+        "title": "Тела вращения. Доказательство базовых фактов",
+        "url": "https://3.shkolkovo.online/catalog/3538"
+      },
+      {
+        "title": "Задачи на построение",
+        "url": "https://3.shkolkovo.online/catalog/3719"
+      },
+      {
+        "title": "Упрощенные задачи",
+        "url": "https://3.shkolkovo.online/catalog/2277"
+      },
+      {
+        "title": "Построение сечений",
+        "url": "https://3.shkolkovo.online/catalog/195"
+      },
+      {
+        "title": "Нахождение площади сечения",
+        "url": "https://3.shkolkovo.online/catalog/3539"
+      },
+      {
+        "title": "Расстояние от точки до прямой",
+        "url": "https://3.shkolkovo.online/catalog/161"
+      },
+      {
+        "title": "Расстояние от точки до плоскости",
+        "url": "https://3.shkolkovo.online/catalog/3542"
+      },
+      {
+        "title": "Угол между прямой и плоскостью",
+        "url": "https://3.shkolkovo.online/catalog/3543"
+      },
+      {
+        "title": "Угол между плоскостями",
+        "existing": "Сечения",
+        "url": "https://3.shkolkovo.online/catalog/3544"
+      },
+      {
+        "title": "Нахождение объема или площади поверхности",
+        "url": "https://3.shkolkovo.online/catalog/159"
+      },
+      {
+        "title": "Угол между скрещивающимися прямыми",
+        "url": "https://3.shkolkovo.online/catalog/158"
+      },
+      {
+        "title": "Расстояние между скрещивающимися прямыми",
+        "url": "https://3.shkolkovo.online/catalog/160"
+      },
+      {
+        "title": "Метод объемов",
+        "url": "https://3.shkolkovo.online/catalog/4173"
+      }
+    ],
+    "15": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/122",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7810",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/4149",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7817",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11065",
+        "source": true
+      },
+      {
+        "title": "Рациональные неравенства и метод интервалов",
+        "url": "https://3.shkolkovo.online/catalog/163"
+      },
+      {
+        "title": "Показательные неравенства",
+        "url": "https://3.shkolkovo.online/catalog/162"
+      },
+      {
+        "title": "Логарифмические неравенства с числовым основанием",
+        "existing": "Логарифмы",
+        "url": "https://3.shkolkovo.online/catalog/130"
+      },
+      {
+        "title": "Логарифмические неравенства с переменным основанием",
+        "url": "https://3.shkolkovo.online/catalog/129"
+      },
+      {
+        "title": "Метод рационализации",
+        "url": "https://3.shkolkovo.online/catalog/128"
+      },
+      {
+        "title": "Модульные неравенства",
+        "url": "https://3.shkolkovo.online/catalog/6973"
+      },
+      {
+        "title": "Иррациональные неравенства",
+        "url": "https://3.shkolkovo.online/catalog/7135"
+      },
+      {
+        "title": "Смешанные неравенства",
+        "url": "https://3.shkolkovo.online/catalog/124"
+      },
+      {
+        "title": "Системы неравенств",
+        "url": "https://3.shkolkovo.online/catalog/3526"
+      }
+    ],
+    "16": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/131",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7811",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/4162",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7818",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11066",
+        "source": true
+      },
+      {
+        "title": "Кредиты с дифференцированными выплатами",
+        "url": "https://3.shkolkovo.online/catalog/15152"
+      },
+      {
+        "title": "Кредиты с аннуитетными выплатами",
+        "url": "https://3.shkolkovo.online/catalog/15153"
+      },
+      {
+        "title": "Кредиты с другими схемами выплат",
+        "url": "https://3.shkolkovo.online/catalog/15154"
+      },
+      {
+        "title": "Вклады",
+        "existing": "Проценты",
+        "url": "https://3.shkolkovo.online/catalog/15155"
+      }
+    ],
+    "17": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/135",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7812",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/4186",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7819",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/10974",
+        "source": true
+      },
+      {
+        "title": "Задачи №17 формата ЕГЭ",
+        "url": "https://3.shkolkovo.online/catalog/164"
+      },
+      {
+        "title": "Признаки равенства треугольников",
+        "url": "https://3.shkolkovo.online/catalog/2297"
+      },
+      {
+        "title": "Признаки подобия треугольников",
+        "url": "https://3.shkolkovo.online/catalog/2278"
+      },
+      {
+        "title": "Подобие треугольников и пропорциональные отрезки",
+        "url": "https://3.shkolkovo.online/catalog/167"
+      },
+      {
+        "title": "Трапеция и её свойства",
+        "url": "https://3.shkolkovo.online/catalog/2920"
+      },
+      {
+        "title": "Дополнительные построения в трапеции и параллелограмме",
+        "url": "https://3.shkolkovo.online/catalog/2913"
+      },
+      {
+        "title": "Биссектриса и её свойства",
+        "url": "https://3.shkolkovo.online/catalog/2823"
+      },
+      {
+        "title": "Медиана и удвоение медианы",
+        "url": "https://3.shkolkovo.online/catalog/2827"
+      },
+      {
+        "title": "Метод площадей",
+        "url": "https://3.shkolkovo.online/catalog/169"
+      },
+      {
+        "title": "Теоремы Менелая и Чевы",
+        "url": "https://3.shkolkovo.online/catalog/166"
+      },
+      {
+        "title": "Окружность. Хорды и касательные",
+        "url": "https://3.shkolkovo.online/catalog/168"
+      },
+      {
+        "title": "Вписанная и вневписанная окружности",
+        "url": "https://3.shkolkovo.online/catalog/3564"
+      },
+      {
+        "title": "Описанная окружность и вписанный четырехугольник",
+        "existing": "Окружности",
+        "url": "https://3.shkolkovo.online/catalog/3172"
+      },
+      {
+        "title": "Ортоцентр и его свойства",
+        "url": "https://3.shkolkovo.online/catalog/3644"
+      },
+      {
+        "title": "Задачи, требующие дополнительного построения",
+        "url": "https://3.shkolkovo.online/catalog/165"
+      }
+    ],
+    "18": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/136",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7813",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/4150",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7820",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11067",
+        "source": true
+      },
+      {
+        "title": "Задачи формата ЕГЭ",
+        "url": "https://3.shkolkovo.online/catalog/7129"
+      },
+      {
+        "title": "Алгебра. Исследование при всех значениях параметра",
+        "url": "https://3.shkolkovo.online/catalog/181"
+      },
+      {
+        "title": "Алгебра. Связь между множествами решений",
+        "url": "https://3.shkolkovo.online/catalog/3511"
+      },
+      {
+        "title": "Алгебра. Теорема Виета",
+        "url": "https://3.shkolkovo.online/catalog/3510"
+      },
+      {
+        "title": "Алгебра. \"Гвозди\" для квадратичной функции",
+        "url": "https://3.shkolkovo.online/catalog/180"
+      },
+      {
+        "title": "Разные методы. Исследование замены",
+        "url": "https://3.shkolkovo.online/catalog/9112"
+      },
+      {
+        "title": "Алгебра. Исследование замены",
+        "url": "https://3.shkolkovo.online/catalog/3290"
+      },
+      {
+        "title": "Алгебра. Метод хорошего/плохого корня",
+        "url": "https://3.shkolkovo.online/catalog/3525"
+      },
+      {
+        "title": "Алгебра. Задачи, решающиеся аналитически",
+        "url": "https://3.shkolkovo.online/catalog/175"
+      },
+      {
+        "title": "Функции. Монотонность: f(x) ∨ const и f(f(x)) = x",
+        "url": "https://3.shkolkovo.online/catalog/179"
+      },
+      {
+        "title": "Функции. Монотонность: f(t) = f(z)",
+        "url": "https://3.shkolkovo.online/catalog/3512"
+      },
+      {
+        "title": "Функции. Монотонность: f(x) ∨ g(x), f(x)↑, g(x)↓",
+        "url": "https://3.shkolkovo.online/catalog/3509"
+      },
+      {
+        "title": "Функции. Метод главного модуля/слагаемого",
+        "url": "https://3.shkolkovo.online/catalog/3174"
+      },
+      {
+        "title": "Функции. Область значений функций",
+        "url": "https://3.shkolkovo.online/catalog/3173"
+      },
+      {
+        "title": "Функции. Четность/нечетность функций",
+        "url": "https://3.shkolkovo.online/catalog/3175"
+      },
+      {
+        "title": "Функции. Исследование функции на возрастание/убывание",
+        "url": "https://3.shkolkovo.online/catalog/178"
+      },
+      {
+        "title": "Функции. Сумма взаимно обратных",
+        "url": "https://3.shkolkovo.online/catalog/3285"
+      },
+      {
+        "title": "Функции. Метод оценки",
+        "url": "https://3.shkolkovo.online/catalog/3179"
+      },
+      {
+        "title": "Графика. Базовые задачи",
+        "existing": "Число решений",
+        "url": "https://3.shkolkovo.online/catalog/2228"
+      },
+      {
+        "title": "Графика. Нахождение касательной к графику",
+        "url": "https://3.shkolkovo.online/catalog/176"
+      },
+      {
+        "title": "Графика. Окружность",
+        "url": "https://3.shkolkovo.online/catalog/204"
+      },
+      {
+        "title": "Графика. Функции с модулем: корыто и другие",
+        "url": "https://3.shkolkovo.online/catalog/2067"
+      },
+      {
+        "title": "Графика. Области",
+        "url": "https://3.shkolkovo.online/catalog/3341"
+      },
+      {
+        "title": "Графика. Отрезок, ромб, квадрат и другие нестандартные графики",
+        "url": "https://3.shkolkovo.online/catalog/177"
+      },
+      {
+        "title": "Метод xOa (параметр как вторая неизвестная)",
+        "url": "https://3.shkolkovo.online/catalog/2261"
+      },
+      {
+        "title": "Четность как частный случай симметрии",
+        "url": "https://3.shkolkovo.online/catalog/3178"
+      },
+      {
+        "title": "Симметрия",
+        "url": "https://3.shkolkovo.online/catalog/3283"
+      },
+      {
+        "title": "Три неизвестные x,y,z",
+        "url": "https://3.shkolkovo.online/catalog/3284"
+      },
+      {
+        "title": "Задачи с несколькими параметрами",
+        "url": "https://3.shkolkovo.online/catalog/2736"
+      }
+    ],
+    "19": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/203",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7814",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/4180",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/7821",
+        "source": true
+      },
+      {
+        "title": "Авторские задачи",
+        "url": "https://3.shkolkovo.online/catalog/11037",
+        "source": true
+      },
+      {
+        "title": "Делимость чисел и признаки делимости. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/193"
+      },
+      {
+        "title": "Основная теорема арифметики. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/191"
+      },
+      {
+        "title": "НОД, НОК и взаимная простота чисел. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/190"
+      },
+      {
+        "title": "Остатки. Подготовительные задачи",
+        "existing": "Делимость",
+        "url": "https://3.shkolkovo.online/catalog/189"
+      },
+      {
+        "title": "Последняя цифра числа. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/192"
+      },
+      {
+        "title": "Десятичная запись числа. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/2328"
+      },
+      {
+        "title": "Среднее арифметическое и минимальная сумма. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/1645"
+      },
+      {
+        "title": "Четность и нечетность. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/194"
+      },
+      {
+        "title": "Инварианты и полуинварианты. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/3635"
+      },
+      {
+        "title": "Составление уравнений. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/3645"
+      },
+      {
+        "title": "Арифметическая и геометрическая прогрессии. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/197"
+      },
+      {
+        "title": "Произвольные последовательности чисел. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/198"
+      },
+      {
+        "title": "Уравнения в целых числах. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/200"
+      },
+      {
+        "title": "Графы. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/7140"
+      },
+      {
+        "title": "Взвешивания. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/7141"
+      },
+      {
+        "title": "Оценка + пример. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/137"
+      },
+      {
+        "title": "Принцип Дирихле. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/3636"
+      },
+      {
+        "title": "Принцип крайнего. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/2231"
+      },
+      {
+        "title": "Подготовительные задачи на построение конструкций/примеров по заданным условиям",
+        "url": "https://3.shkolkovo.online/catalog/188"
+      },
+      {
+        "title": "Многочлены и их корни. Теорема Безу. Подготовительные задачи",
+        "url": "https://3.shkolkovo.online/catalog/202"
+      }
+    ]
+  },
+  "inf": {
+    "1": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/12967",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12966",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12965",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14037",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14064",
+        "source": true
+      },
+      {
+        "title": "Длина кратчайшего пути между пунктами (только таблица)",
+        "url": "https://3.shkolkovo.online/catalog/4411"
+      },
+      {
+        "title": "Длина дороги между пунктами (таблица и граф)",
+        "url": "https://3.shkolkovo.online/catalog/4412"
+      },
+      {
+        "title": "Полное сопоставление графа и таблицы",
+        "url": "https://3.shkolkovo.online/catalog/4413"
+      },
+      {
+        "title": "Определение номера(-ов) пункта(-ов) в соответствии с графом",
+        "existing": "Таблицы дорог",
+        "url": "https://3.shkolkovo.online/catalog/5591"
+      }
+    ],
+    "2": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/12970",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12969",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12968",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14038",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14065",
+        "source": true
+      },
+      {
+        "title": "Полностью заполненные фрагменты таблицы истинности",
+        "url": "https://3.shkolkovo.online/catalog/5594"
+      },
+      {
+        "title": "Частично заполненный фрагмент таблицы",
+        "existing": "Таблицы истинности",
+        "url": "https://3.shkolkovo.online/catalog/5595"
+      }
+    ],
+    "3": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/12973",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12972",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12971",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14039",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14066",
+        "source": true
+      },
+      {
+        "title": "База данных «Аудиотека»",
+        "url": "https://3.shkolkovo.online/catalog/5596"
+      },
+      {
+        "title": "База данных «Родственники»",
+        "url": "https://3.shkolkovo.online/catalog/5597"
+      },
+      {
+        "title": "База данных «Продукты»",
+        "url": "https://3.shkolkovo.online/catalog/5598"
+      },
+      {
+        "title": "База данных «Оператор»",
+        "url": "https://3.shkolkovo.online/catalog/5599"
+      },
+      {
+        "title": "База данных «Олимпиады»",
+        "url": "https://3.shkolkovo.online/catalog/5600"
+      },
+      {
+        "title": "База данных «Города и страны»",
+        "url": "https://3.shkolkovo.online/catalog/5601"
+      },
+      {
+        "title": "База данных «Выпускники»/«Студенты»",
+        "url": "https://3.shkolkovo.online/catalog/7520"
+      },
+      {
+        "title": "Прочие базы данных",
+        "existing": "Связанные таблицы",
+        "url": "https://3.shkolkovo.online/catalog/4369"
+      }
+    ],
+    "4": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/12976",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12975",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12974",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14040",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14067",
+        "source": true
+      },
+      {
+        "title": "Кодирование буквенной последовательности",
+        "url": "https://3.shkolkovo.online/catalog/4414"
+      },
+      {
+        "title": "Выбор кода для конкретной буквы",
+        "existing": "Условие Фано",
+        "url": "https://3.shkolkovo.online/catalog/4415"
+      },
+      {
+        "title": "Общая длина кода",
+        "url": "https://3.shkolkovo.online/catalog/4416"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/5602"
+      }
+    ],
+    "5": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/12979",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12978",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12977",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14041",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14068",
+        "source": true
+      },
+      {
+        "title": "Запись числа в двоичной системе счисления",
+        "existing": "Двоичная запись",
+        "url": "https://3.shkolkovo.online/catalog/4433"
+      },
+      {
+        "title": "Запись числа в другой системе счисления",
+        "url": "https://3.shkolkovo.online/catalog/5605"
+      },
+      {
+        "title": "Действия над цифрами числа",
+        "url": "https://3.shkolkovo.online/catalog/4434"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/4523"
+      }
+    ],
+    "6": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/12982",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12981",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12980",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14042",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14069",
+        "source": true
+      },
+      {
+        "title": "Одна фигура",
+        "existing": "Черепаха",
+        "url": "https://3.shkolkovo.online/catalog/5606"
+      },
+      {
+        "title": "Пересечение",
+        "url": "https://3.shkolkovo.online/catalog/14593"
+      },
+      {
+        "title": "Объединение",
+        "url": "https://3.shkolkovo.online/catalog/14594"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/14595"
+      }
+    ],
+    "7": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/12985",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12984",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12983",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14043",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14070",
+        "source": true
+      },
+      {
+        "title": "Кодирование изображений",
+        "existing": "Изображения",
+        "url": "https://3.shkolkovo.online/catalog/4358"
+      },
+      {
+        "title": "Кодирование аудиофайлов",
+        "url": "https://3.shkolkovo.online/catalog/4359"
+      },
+      {
+        "title": "Кодирование видеофайлов",
+        "url": "https://3.shkolkovo.online/catalog/4360"
+      },
+      {
+        "title": "Передача по каналу связи",
+        "url": "https://3.shkolkovo.online/catalog/4362"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/4364"
+      }
+    ],
+    "8": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/12988",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12987",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12986",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14044",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14071",
+        "source": true
+      },
+      {
+        "title": "Слова в алфавитном порядке",
+        "url": "https://3.shkolkovo.online/catalog/4425"
+      },
+      {
+        "title": "Подсчет количества слов/чисел",
+        "existing": "Слова",
+        "url": "https://3.shkolkovo.online/catalog/4426"
+      }
+    ],
+    "9": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/12991",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12990",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12989",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14045",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14072",
+        "source": true
+      },
+      {
+        "title": "Задачи, требующие математической базы",
+        "url": "https://3.shkolkovo.online/catalog/4518"
+      },
+      {
+        "title": "Количество строк, удовлетворяющих условию",
+        "existing": "Строки чисел",
+        "url": "https://3.shkolkovo.online/catalog/5608"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/4508"
+      }
+    ],
+    "10": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/12994",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12993",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12992",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14073",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14046",
+        "source": true
+      },
+      {
+        "title": "Без учета других форм слова",
+        "existing": "Поиск",
+        "url": "https://3.shkolkovo.online/catalog/4417"
+      },
+      {
+        "title": "С учетом других форм слова",
+        "url": "https://3.shkolkovo.online/catalog/4418"
+      },
+      {
+        "title": "Слова включающие буквосочетания",
+        "url": "https://3.shkolkovo.online/catalog/6577"
+      }
+    ],
+    "11": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/12997",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12996",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12995",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14047",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14074",
+        "source": true
+      },
+      {
+        "title": "Коды без дополнительной информации",
+        "existing": "Пароли",
+        "url": "https://3.shkolkovo.online/catalog/4365"
+      },
+      {
+        "title": "Коды с дополнительной информацией",
+        "url": "https://3.shkolkovo.online/catalog/4395"
+      },
+      {
+        "title": "Автомобильные номера",
+        "url": "https://3.shkolkovo.online/catalog/4366"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/4367"
+      }
+    ],
+    "12": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13000",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/12999",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/12998",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14048",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14075",
+        "source": true
+      },
+      {
+        "title": "Машина Тьюринга",
+        "url": "https://3.shkolkovo.online/catalog/10569"
+      },
+      {
+        "title": "Исполнитель «Редактор» – известная строка",
+        "existing": "Исполнитель",
+        "url": "https://3.shkolkovo.online/catalog/4522"
+      },
+      {
+        "title": "Исполнитель «Редактор» – строка с произвольным порядком цифр",
+        "url": "https://3.shkolkovo.online/catalog/7524"
+      },
+      {
+        "title": "Исполнитель «Редактор» – определение исходной строки по результату",
+        "url": "https://3.shkolkovo.online/catalog/7525"
+      },
+      {
+        "title": "Исполнитель «Редактор» – прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/5610"
+      },
+      {
+        "title": "Исполнитель «Чертежник»",
+        "url": "https://3.shkolkovo.online/catalog/5609"
+      }
+    ],
+    "13": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13003",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13002",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13001",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14049",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14076",
+        "source": true
+      },
+      {
+        "title": "Номер компьютера в сети",
+        "url": "https://3.shkolkovo.online/catalog/6404"
+      },
+      {
+        "title": "Подсчет количества адресов в сети",
+        "existing": "IP-адреса",
+        "url": "https://3.shkolkovo.online/catalog/6405"
+      },
+      {
+        "title": "Определение адреса сети",
+        "url": "https://3.shkolkovo.online/catalog/6406"
+      },
+      {
+        "title": "Определение маски",
+        "url": "https://3.shkolkovo.online/catalog/6407"
+      }
+    ],
+    "14": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13006",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13005",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13004",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14050",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14077",
+        "source": true
+      },
+      {
+        "title": "Арифметические выражения",
+        "existing": "Позиционная запись",
+        "url": "https://3.shkolkovo.online/catalog/4435"
+      },
+      {
+        "title": "Поиск цифр(-ы) числа",
+        "url": "https://3.shkolkovo.online/catalog/4524"
+      }
+    ],
+    "15": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13009",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13008",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13007",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14051",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14078",
+        "source": true
+      },
+      {
+        "title": "Деление без остатка",
+        "url": "https://3.shkolkovo.online/catalog/4445"
+      },
+      {
+        "title": "Множества",
+        "url": "https://3.shkolkovo.online/catalog/4446"
+      },
+      {
+        "title": "Неравенства",
+        "existing": "Параметры",
+        "url": "https://3.shkolkovo.online/catalog/4447"
+      },
+      {
+        "title": "Побитовая конъюнкция",
+        "url": "https://3.shkolkovo.online/catalog/4448"
+      },
+      {
+        "title": "Отрезки",
+        "url": "https://3.shkolkovo.online/catalog/7517"
+      },
+      {
+        "title": "Смешанное",
+        "url": "https://3.shkolkovo.online/catalog/7518"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/5618"
+      }
+    ],
+    "16": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13033",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13032",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13030",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14052",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14079",
+        "source": true
+      },
+      {
+        "title": "Одна функция",
+        "existing": "Функции",
+        "url": "https://3.shkolkovo.online/catalog/4419"
+      },
+      {
+        "title": "Две функции",
+        "url": "https://3.shkolkovo.online/catalog/4420"
+      }
+    ],
+    "17": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13035",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13034",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13031",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14053",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14080",
+        "source": true
+      },
+      {
+        "title": "Обработка пар элементов последовательности",
+        "existing": "Соседние элементы",
+        "url": "https://3.shkolkovo.online/catalog/4498"
+      },
+      {
+        "title": "Обработка троек элементов последовательности",
+        "url": "https://3.shkolkovo.online/catalog/10246"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/10247"
+      }
+    ],
+    "18": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13038",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13037",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13036",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14054",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14081",
+        "source": true
+      },
+      {
+        "title": "Робот-сборщик – базовые задания",
+        "existing": "Робот",
+        "url": "https://3.shkolkovo.online/catalog/4397"
+      },
+      {
+        "title": "Робот-сборщик – условия",
+        "url": "https://3.shkolkovo.online/catalog/4398"
+      },
+      {
+        "title": "Робот-сборщик – ямы и/или стены",
+        "url": "https://3.shkolkovo.online/catalog/4399"
+      },
+      {
+        "title": "Шахматные фигуры",
+        "url": "https://3.shkolkovo.online/catalog/5619"
+      },
+      {
+        "title": "Последовательность чисел",
+        "url": "https://3.shkolkovo.online/catalog/5620"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/4521"
+      }
+    ],
+    "19": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13041",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13040",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13039",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14055",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14082",
+        "source": true
+      },
+      {
+        "title": "Перекладывание камней одна куча",
+        "existing": "Один ход",
+        "url": "https://3.shkolkovo.online/catalog/4499"
+      },
+      {
+        "title": "Перекладывание камней две кучи",
+        "url": "https://3.shkolkovo.online/catalog/4500"
+      },
+      {
+        "title": "Произведение камней",
+        "url": "https://3.shkolkovo.online/catalog/5621"
+      },
+      {
+        "title": "Уменьшение количества камней",
+        "url": "https://3.shkolkovo.online/catalog/5622"
+      },
+      {
+        "title": "Ограничение по ходам",
+        "url": "https://3.shkolkovo.online/catalog/5623"
+      },
+      {
+        "title": "Условие проигрыша",
+        "url": "https://3.shkolkovo.online/catalog/5624"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/5625"
+      }
+    ],
+    "20": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13044",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13043",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13042",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14056",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14083",
+        "source": true
+      },
+      {
+        "title": "Теория игр",
+        "existing": "Два хода",
+        "url": "https://3.shkolkovo.online/catalog/6758"
+      }
+    ],
+    "21": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13047",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13046",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13045",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14057",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14084",
+        "source": true
+      },
+      {
+        "title": "Теория игр",
+        "existing": "Дерево игры",
+        "url": "https://3.shkolkovo.online/catalog/6759"
+      }
+    ],
+    "22": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13050",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13049",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13048",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14058",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14085",
+        "source": true
+      },
+      {
+        "title": "Стандартные задачи",
+        "existing": "Зависимости",
+        "url": "https://3.shkolkovo.online/catalog/5626"
+      },
+      {
+        "title": "Задачи с дополнительными условиями",
+        "url": "https://3.shkolkovo.online/catalog/5627"
+      },
+      {
+        "title": "Поиск отрезка времени выполнения N процессов",
+        "url": "https://3.shkolkovo.online/catalog/6480"
+      }
+    ],
+    "23": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13053",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13052",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13051",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14059",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14086",
+        "source": true
+      },
+      {
+        "title": "Количество программ из A в B",
+        "existing": "Команды",
+        "url": "https://3.shkolkovo.online/catalog/4493"
+      },
+      {
+        "title": "Количество программ из A в B (на убывание)",
+        "url": "https://3.shkolkovo.online/catalog/5628"
+      },
+      {
+        "title": "Количество программ из A в B где траектория вычислений содержит число(-а)",
+        "url": "https://3.shkolkovo.online/catalog/4494"
+      },
+      {
+        "title": "Количество программ из A в B где траектория вычислений НЕ содержит число(-а)",
+        "url": "https://3.shkolkovo.online/catalog/4495"
+      },
+      {
+        "title": "Количество программ из A в B смешанное",
+        "url": "https://3.shkolkovo.online/catalog/4496"
+      },
+      {
+        "title": "Количество программ из A в B где траектория вычислений N команда",
+        "url": "https://3.shkolkovo.online/catalog/4497"
+      },
+      {
+        "title": "Количество результатов выполнения программ",
+        "url": "https://3.shkolkovo.online/catalog/5629"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/5630"
+      }
+    ],
+    "24": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13056",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13055",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13054",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14060",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14087",
+        "source": true
+      },
+      {
+        "title": "Арифметические выражения и записи чисел",
+        "url": "https://3.shkolkovo.online/catalog/4306"
+      },
+      {
+        "title": "Подстрока с ограничением на количество вхождений",
+        "url": "https://3.shkolkovo.online/catalog/4543"
+      },
+      {
+        "title": "Цепочки подряд идущих символов: пары, тройки, фрагменты и условия на соседей",
+        "url": "https://3.shkolkovo.online/catalog/14984"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/5631"
+      },
+      {
+        "title": "Подготовительные задачи: подсчёт, поиск вхождений и простые условия на строки",
+        "url": "https://3.shkolkovo.online/catalog/14943"
+      },
+      {
+        "title": "Подготовительные задачи: самые длинные цепочки по простому условию",
+        "existing": "Подстроки",
+        "url": "https://3.shkolkovo.online/catalog/14983"
+      }
+    ],
+    "25": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13059",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13058",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13057",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14061",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14088",
+        "source": true
+      },
+      {
+        "title": "Делители числа",
+        "existing": "Делители",
+        "url": "https://3.shkolkovo.online/catalog/4450"
+      },
+      {
+        "title": "Особые числа (простые, фибоначи, факториал, палиндромы)",
+        "url": "https://3.shkolkovo.online/catalog/4451"
+      },
+      {
+        "title": "Маски",
+        "url": "https://3.shkolkovo.online/catalog/4533"
+      },
+      {
+        "title": "Основная теорема арифметики",
+        "url": "https://3.shkolkovo.online/catalog/10253"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/4452"
+      }
+    ],
+    "26": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13062",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13061",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13060",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14062",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14089",
+        "source": true
+      },
+      {
+        "title": "Архив пользовательских файлов",
+        "existing": "Наборы данных",
+        "url": "https://3.shkolkovo.online/catalog/4400"
+      },
+      {
+        "title": "Закупка изделий двух типов",
+        "url": "https://3.shkolkovo.online/catalog/4509"
+      },
+      {
+        "title": "Перевоз грузов",
+        "url": "https://3.shkolkovo.online/catalog/4539"
+      },
+      {
+        "title": "Скидки",
+        "url": "https://3.shkolkovo.online/catalog/4540"
+      },
+      {
+        "title": "Поиск мест на поле (билеты, саженцы, матрицы)",
+        "url": "https://3.shkolkovo.online/catalog/4541"
+      },
+      {
+        "title": "Распределение объектов по местам (хранение багажа, парковки, кафе, гостиницы)",
+        "url": "https://3.shkolkovo.online/catalog/5632"
+      },
+      {
+        "title": "Детали на конвейерной ленте",
+        "url": "https://3.shkolkovo.online/catalog/7390"
+      },
+      {
+        "title": "Составление расписания (конференц залы, аэропорты)",
+        "url": "https://3.shkolkovo.online/catalog/7391"
+      },
+      {
+        "title": "Прочие прототипы",
+        "url": "https://3.shkolkovo.online/catalog/4401"
+      }
+    ],
+    "27": [
+      {
+        "title": "ЕГЭ прошлых лет",
+        "url": "https://3.shkolkovo.online/catalog/13065",
+        "source": true
+      },
+      {
+        "title": "Демоверсии",
+        "url": "https://3.shkolkovo.online/catalog/13064",
+        "source": true
+      },
+      {
+        "title": "СтатГрад и ЕГКР",
+        "url": "https://3.shkolkovo.online/catalog/13063",
+        "source": true
+      },
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14063",
+        "source": true
+      },
+      {
+        "title": "Сборник С.С. Крылова",
+        "url": "https://3.shkolkovo.online/catalog/14090",
+        "source": true
+      },
+      {
+        "title": "Стандартные кластеры",
+        "existing": "Кластеры",
+        "url": "https://3.shkolkovo.online/catalog/7830"
+      },
+      {
+        "title": "Кластеры с аномалиями",
+        "url": "https://3.shkolkovo.online/catalog/9198"
+      },
+      {
+        "title": "Кластеры нестандартной формы",
+        "url": "https://3.shkolkovo.online/catalog/9199"
+      },
+      {
+        "title": "Кластеры с дополнительной информацией о звездах",
+        "url": "https://3.shkolkovo.online/catalog/9200"
+      },
+      {
+        "title": "Кластеры в трехмерном пространстве",
+        "url": "https://3.shkolkovo.online/catalog/9201"
+      },
+      {
+        "title": "Поиск двойных/тройных звездных систем",
+        "url": "https://3.shkolkovo.online/catalog/9202"
+      }
+    ]
+  },
+  "oge": {
+    "1": [
+      {
+        "title": "Дороги",
+        "url": "https://3.shkolkovo.online/catalog/3574"
+      },
+      {
+        "title": "Сложные дороги",
+        "url": "https://3.shkolkovo.online/catalog/13661"
+      },
+      {
+        "title": "Квартиры",
+        "url": "https://3.shkolkovo.online/catalog/3581"
+      },
+      {
+        "title": "Участки",
+        "url": "https://3.shkolkovo.online/catalog/5321"
+      },
+      {
+        "title": "Шины",
+        "url": "https://3.shkolkovo.online/catalog/3578"
+      },
+      {
+        "title": "Печи",
+        "url": "https://3.shkolkovo.online/catalog/3577"
+      },
+      {
+        "title": "Бумага",
+        "url": "https://3.shkolkovo.online/catalog/3580"
+      },
+      {
+        "title": "Мобильный интернет",
+        "url": "https://3.shkolkovo.online/catalog/8360"
+      }
+    ],
+    "6": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7132",
+        "source": true
+      },
+      {
+        "title": "Обыкновенные дроби",
+        "existing": "Дроби",
+        "url": "https://3.shkolkovo.online/catalog/2476"
+      },
+      {
+        "title": "Десятичные дроби",
+        "url": "https://3.shkolkovo.online/catalog/2477"
+      },
+      {
+        "title": "Обыкновенные и десятичные дроби",
+        "url": "https://3.shkolkovo.online/catalog/2478"
+      }
+    ],
+    "7": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7146",
+        "source": true
+      },
+      {
+        "title": "Сборник Ященко",
+        "url": "https://3.shkolkovo.online/catalog/8290",
+        "source": true
+      },
+      {
+        "title": "Сравнение чисел",
+        "url": "https://3.shkolkovo.online/catalog/2481"
+      },
+      {
+        "title": "Числа на координатной прямой",
+        "existing": "Корни",
+        "url": "https://3.shkolkovo.online/catalog/4584"
+      },
+      {
+        "title": "Неравенства на координатной прямой",
+        "url": "https://3.shkolkovo.online/catalog/2482"
+      }
+    ],
+    "8": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7147",
+        "source": true
+      },
+      {
+        "title": "Буквенные рациональные выражения",
+        "url": "https://3.shkolkovo.online/catalog/2485"
+      },
+      {
+        "title": "Числовые выражения со степенями",
+        "url": "https://3.shkolkovo.online/catalog/2486"
+      },
+      {
+        "title": "Буквенные выражения со степенями",
+        "existing": "Степени",
+        "url": "https://3.shkolkovo.online/catalog/4589"
+      },
+      {
+        "title": "Базовые задачи на корни",
+        "url": "https://3.shkolkovo.online/catalog/4591"
+      },
+      {
+        "title": "Числовые выражения с корнями",
+        "url": "https://3.shkolkovo.online/catalog/4588"
+      },
+      {
+        "title": "Буквенные выражения с корнями",
+        "url": "https://3.shkolkovo.online/catalog/2487"
+      }
+    ],
+    "9": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7148",
+        "source": true
+      },
+      {
+        "title": "Линейные уравнения",
+        "url": "https://3.shkolkovo.online/catalog/2489"
+      },
+      {
+        "title": "Квадратные уравнения",
+        "existing": "Квадратные",
+        "url": "https://3.shkolkovo.online/catalog/2490"
+      },
+      {
+        "title": "Рациональные уравнения",
+        "url": "https://3.shkolkovo.online/catalog/2491"
+      }
+    ],
+    "10": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7149",
+        "source": true
+      },
+      {
+        "title": "Классические вероятности",
+        "existing": "Случайный выбор",
+        "url": "https://3.shkolkovo.online/catalog/2494"
+      },
+      {
+        "title": "Статистика, теоремы о вероятностях событий",
+        "url": "https://3.shkolkovo.online/catalog/2495"
+      }
+    ],
+    "11": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7150",
+        "source": true
+      },
+      {
+        "title": "Линейная функция (прямая)",
+        "existing": "Функции",
+        "url": "https://3.shkolkovo.online/catalog/2498"
+      },
+      {
+        "title": "Квадратичная функция (парабола)",
+        "url": "https://3.shkolkovo.online/catalog/3322"
+      },
+      {
+        "title": "Функция обратной пропорциональности (гипербола)",
+        "url": "https://3.shkolkovo.online/catalog/3323"
+      },
+      {
+        "title": "Смешанные задачи и графики других функций",
+        "url": "https://3.shkolkovo.online/catalog/3324"
+      }
+    ],
+    "12": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7151",
+        "source": true
+      },
+      {
+        "title": "Физические формулы",
+        "url": "https://3.shkolkovo.online/catalog/4605"
+      },
+      {
+        "title": "Математические формулы",
+        "existing": "Переменные",
+        "url": "https://3.shkolkovo.online/catalog/4606"
+      }
+    ],
+    "13": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7152",
+        "source": true
+      },
+      {
+        "title": "Линейные неравенства",
+        "existing": "Линейные",
+        "url": "https://3.shkolkovo.online/catalog/2501"
+      },
+      {
+        "title": "Системы неравенств",
+        "url": "https://3.shkolkovo.online/catalog/2504"
+      },
+      {
+        "title": "Квадратные неравенства",
+        "url": "https://3.shkolkovo.online/catalog/2502"
+      }
+    ],
+    "14": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7153",
+        "source": true
+      },
+      {
+        "title": "Арифметическая прогрессия",
+        "existing": "Арифметическая",
+        "url": "https://3.shkolkovo.online/catalog/2506"
+      },
+      {
+        "title": "Геометрическая прогрессия",
+        "url": "https://3.shkolkovo.online/catalog/2507"
+      },
+      {
+        "title": "Различные последовательности",
+        "url": "https://3.shkolkovo.online/catalog/2508"
+      }
+    ],
+    "15": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7154",
+        "source": true
+      },
+      {
+        "title": "Расчет углов",
+        "url": "https://3.shkolkovo.online/catalog/2511"
+      },
+      {
+        "title": "Нахождение длин отрезков",
+        "url": "https://3.shkolkovo.online/catalog/2512"
+      },
+      {
+        "title": "Прямоугольный треугольник",
+        "existing": "Прямоугольные",
+        "url": "https://3.shkolkovo.online/catalog/2514"
+      },
+      {
+        "title": "Тригонометрия",
+        "url": "https://3.shkolkovo.online/catalog/2515"
+      },
+      {
+        "title": "Теорема синусов и косинусов",
+        "url": "https://3.shkolkovo.online/catalog/2517"
+      },
+      {
+        "title": "Площадь треугольников",
+        "url": "https://3.shkolkovo.online/catalog/2518"
+      }
+    ],
+    "16": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7116",
+        "source": true
+      },
+      {
+        "title": "Центральные и вписанные углы",
+        "existing": "Углы",
+        "url": "https://3.shkolkovo.online/catalog/2519"
+      },
+      {
+        "title": "Описанные окружности",
+        "url": "https://3.shkolkovo.online/catalog/2521"
+      },
+      {
+        "title": "Вписанные окружности",
+        "url": "https://3.shkolkovo.online/catalog/2522"
+      },
+      {
+        "title": "Хорды, касательные, секущие",
+        "url": "https://3.shkolkovo.online/catalog/8892"
+      }
+    ],
+    "17": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7156",
+        "source": true
+      },
+      {
+        "title": "Свойства параллелограмма",
+        "url": "https://3.shkolkovo.online/catalog/2525"
+      },
+      {
+        "title": "Свойства ромба",
+        "url": "https://3.shkolkovo.online/catalog/2526"
+      },
+      {
+        "title": "Свойства прямоугольника и квадрата",
+        "url": "https://3.shkolkovo.online/catalog/2528"
+      },
+      {
+        "title": "Свойства трапеции",
+        "existing": "Трапеция",
+        "url": "https://3.shkolkovo.online/catalog/2527"
+      },
+      {
+        "title": "Площади четырёхугольников",
+        "url": "https://3.shkolkovo.online/catalog/2529"
+      }
+    ],
+    "18": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7157",
+        "source": true
+      },
+      {
+        "title": "Нахождение длин",
+        "url": "https://3.shkolkovo.online/catalog/2533"
+      },
+      {
+        "title": "Нахождение площади",
+        "existing": "Площади",
+        "url": "https://3.shkolkovo.online/catalog/2534"
+      },
+      {
+        "title": "Нахождение углов",
+        "url": "https://3.shkolkovo.online/catalog/2536"
+      }
+    ],
+    "19": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7158",
+        "source": true
+      },
+      {
+        "title": "Анализ геометрических высказываний",
+        "existing": "Геометрия",
+        "url": "https://3.shkolkovo.online/catalog/2541"
+      },
+      {
+        "title": "Высказывания про углы и прямые",
+        "url": "https://3.shkolkovo.online/catalog/4617"
+      },
+      {
+        "title": "Высказывания про треугольники",
+        "url": "https://3.shkolkovo.online/catalog/4618"
+      },
+      {
+        "title": "Высказывания про четырехугольники",
+        "url": "https://3.shkolkovo.online/catalog/4619"
+      },
+      {
+        "title": "Высказывания про окружности",
+        "url": "https://3.shkolkovo.online/catalog/4620"
+      }
+    ],
+    "20": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7230",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/7119",
+        "source": true
+      },
+      {
+        "title": "Уравнения",
+        "url": "https://3.shkolkovo.online/catalog/2545"
+      },
+      {
+        "title": "Системы уравнений",
+        "existing": "Системы",
+        "url": "https://3.shkolkovo.online/catalog/2547"
+      },
+      {
+        "title": "Алгебраические выражения",
+        "url": "https://3.shkolkovo.online/catalog/2544"
+      },
+      {
+        "title": "Неравенства",
+        "url": "https://3.shkolkovo.online/catalog/2546"
+      }
+    ],
+    "21": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7160",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/7468",
+        "source": true
+      },
+      {
+        "title": "Движение по воде",
+        "url": "https://3.shkolkovo.online/catalog/2551"
+      },
+      {
+        "title": "Работа и производительность",
+        "url": "https://3.shkolkovo.online/catalog/2552"
+      },
+      {
+        "title": "Проценты, смеси и сплавы",
+        "url": "https://3.shkolkovo.online/catalog/2553"
+      },
+      {
+        "title": "Движение по кругу",
+        "url": "https://3.shkolkovo.online/catalog/2554"
+      }
+    ],
+    "22": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7120",
+        "source": true
+      },
+      {
+        "title": "Параболы",
+        "existing": "Параметры",
+        "url": "https://3.shkolkovo.online/catalog/2556"
+      },
+      {
+        "title": "Гиперболы",
+        "url": "https://3.shkolkovo.online/catalog/2557"
+      },
+      {
+        "title": "Кусочно-заданные функции",
+        "url": "https://3.shkolkovo.online/catalog/2558"
+      },
+      {
+        "title": "Функции, содержащие модуль",
+        "url": "https://3.shkolkovo.online/catalog/2559"
+      }
+    ],
+    "23": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7111",
+        "source": true
+      },
+      {
+        "title": "Треугольники",
+        "existing": "Подобие",
+        "url": "https://3.shkolkovo.online/catalog/2563"
+      },
+      {
+        "title": "Четырёхугольники",
+        "url": "https://3.shkolkovo.online/catalog/2564"
+      },
+      {
+        "title": "Окружности",
+        "url": "https://3.shkolkovo.online/catalog/2565"
+      }
+    ],
+    "24": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7115",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/7530",
+        "source": true
+      },
+      {
+        "title": "Треугольники",
+        "url": "https://3.shkolkovo.online/catalog/2567"
+      },
+      {
+        "title": "Четырёхугольники",
+        "existing": "Четырёхугольники",
+        "url": "https://3.shkolkovo.online/catalog/2568"
+      },
+      {
+        "title": "Окружности",
+        "url": "https://3.shkolkovo.online/catalog/2569"
+      }
+    ],
+    "25": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/7161",
+        "source": true
+      },
+      {
+        "title": "Сборник И.В. Ященко",
+        "url": "https://3.shkolkovo.online/catalog/7707",
+        "source": true
+      },
+      {
+        "title": "Треугольники и четырёхугольники",
+        "url": "https://3.shkolkovo.online/catalog/2572"
+      },
+      {
+        "title": "Окружности и многоугольники",
+        "existing": "Окружности",
+        "url": "https://3.shkolkovo.online/catalog/2574"
+      }
+    ]
+  },
+  "oge-inf": {
+    "1": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14988",
+        "source": true
+      },
+      {
+        "title": "Кодировка одного символа 8 битами",
+        "url": "https://3.shkolkovo.online/catalog/6191"
+      },
+      {
+        "title": "Кодировка одного символа 16 битами",
+        "existing": "Текст",
+        "url": "https://3.shkolkovo.online/catalog/6193"
+      },
+      {
+        "title": "Кодировка одного символа 32 битами",
+        "url": "https://3.shkolkovo.online/catalog/6195"
+      },
+      {
+        "title": "Разные задачи",
+        "url": "https://3.shkolkovo.online/catalog/6197"
+      }
+    ],
+    "2": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14989",
+        "source": true
+      },
+      {
+        "title": "Шифры из символов",
+        "url": "https://3.shkolkovo.online/catalog/6212"
+      },
+      {
+        "title": "Шифр из цифр",
+        "existing": "Коды",
+        "url": "https://3.shkolkovo.online/catalog/6213"
+      }
+    ],
+    "3": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14990",
+        "source": true
+      },
+      {
+        "title": "Поиск НАИМЕНЬШЕГО значения",
+        "existing": "Высказывания",
+        "url": "https://3.shkolkovo.online/catalog/6221"
+      },
+      {
+        "title": "Поиск НАИБОЛЬШЕГО значения",
+        "url": "https://3.shkolkovo.online/catalog/6223"
+      },
+      {
+        "title": "Поиск НЕИЗВЕСТНОГО числа",
+        "url": "https://3.shkolkovo.online/catalog/6225"
+      },
+      {
+        "title": "Разные задачи",
+        "url": "https://3.shkolkovo.online/catalog/6224"
+      }
+    ],
+    "4": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14991",
+        "source": true
+      },
+      {
+        "title": "Анализ таблицы",
+        "url": "https://3.shkolkovo.online/catalog/6228"
+      }
+    ],
+    "5": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14992",
+        "source": true
+      },
+      {
+        "title": "Из меньшего числа в большее",
+        "existing": "Команды",
+        "url": "https://3.shkolkovo.online/catalog/6233"
+      },
+      {
+        "title": "Из большего числа в меньшее",
+        "url": "https://3.shkolkovo.online/catalog/6235"
+      }
+    ],
+    "6": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14993",
+        "source": true
+      },
+      {
+        "title": "Без параметра А",
+        "existing": "Ветвление",
+        "url": "https://3.shkolkovo.online/catalog/6236"
+      },
+      {
+        "title": "С параметром А",
+        "url": "https://3.shkolkovo.online/catalog/14597"
+      }
+    ],
+    "7": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14994",
+        "source": true
+      },
+      {
+        "title": "Формирование адреса файла",
+        "existing": "Интернет",
+        "url": "https://3.shkolkovo.online/catalog/6240"
+      },
+      {
+        "title": "Формирование адреса почтового ящика",
+        "url": "https://3.shkolkovo.online/catalog/6243"
+      },
+      {
+        "title": "Формирование IP-адресов",
+        "url": "https://3.shkolkovo.online/catalog/6245"
+      }
+    ],
+    "8": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14995",
+        "source": true
+      },
+      {
+        "title": "Запрос из двух слов",
+        "existing": "Множества",
+        "url": "https://3.shkolkovo.online/catalog/6246"
+      },
+      {
+        "title": "Запрос из трёх слов",
+        "url": "https://3.shkolkovo.online/catalog/6247"
+      }
+    ],
+    "9": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14996",
+        "source": true
+      },
+      {
+        "title": "Поиск путей из одного города в другой",
+        "existing": "Ориентированный граф",
+        "url": "https://3.shkolkovo.online/catalog/6248"
+      },
+      {
+        "title": "Поиск путей из одного города в другой, проходящих через определенный пункт",
+        "url": "https://3.shkolkovo.online/catalog/6249"
+      },
+      {
+        "title": "Поиск путей из одного города в другой, не проходящих через определенный пункт",
+        "url": "https://3.shkolkovo.online/catalog/6250"
+      },
+      {
+        "title": "Поиск путей из одного города в другой, проходящих и не проходящих через определенные пункты",
+        "url": "https://3.shkolkovo.online/catalog/6251"
+      }
+    ],
+    "10": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14997",
+        "source": true
+      },
+      {
+        "title": "Перевод из одной системы счисления в другую",
+        "url": "https://3.shkolkovo.online/catalog/6256"
+      },
+      {
+        "title": "Поиск наименьшего, среднего и максимального числа",
+        "existing": "Основания",
+        "url": "https://3.shkolkovo.online/catalog/6259"
+      },
+      {
+        "title": "Сумма и количество цифр в числе",
+        "url": "https://3.shkolkovo.online/catalog/6260"
+      }
+    ],
+    "11": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14998",
+        "source": true
+      },
+      {
+        "title": "Задания по поиску информации",
+        "existing": "Тексты",
+        "url": "https://3.shkolkovo.online/catalog/6284"
+      }
+    ],
+    "12": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/14999",
+        "source": true
+      },
+      {
+        "title": "Количество файлов с определенным расширением",
+        "existing": "Каталоги",
+        "url": "https://3.shkolkovo.online/catalog/6285"
+      },
+      {
+        "title": "Количество файлов необходимого объема",
+        "url": "https://3.shkolkovo.online/catalog/6289"
+      },
+      {
+        "title": "Разные задачи",
+        "url": "https://3.shkolkovo.online/catalog/6287"
+      }
+    ],
+    "13": [
+      {
+        "title": "13.1 · Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/15000",
+        "source": true
+      },
+      {
+        "title": "13.1 · Создание презентаций",
+        "url": "https://3.shkolkovo.online/catalog/3315"
+      },
+      {
+        "title": "13.2 · Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/15001",
+        "source": true
+      },
+      {
+        "title": "13.2 · Создание текстовых документов",
+        "existing": "Оформление",
+        "url": "https://3.shkolkovo.online/catalog/3316"
+      }
+    ],
+    "14": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/15002",
+        "source": true
+      },
+      {
+        "title": "Задания с электронными таблицами",
+        "existing": "Обработка данных",
+        "url": "https://3.shkolkovo.online/catalog/6295"
+      }
+    ],
+    "15": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/15003",
+        "source": true
+      },
+      {
+        "title": "Создание и выполнение программы для заданного исполнителя",
+        "existing": "Робот",
+        "url": "https://3.shkolkovo.online/catalog/3318"
+      }
+    ],
+    "16": [
+      {
+        "title": "Банк ФИПИ",
+        "url": "https://3.shkolkovo.online/catalog/15004",
+        "source": true
+      },
+      {
+        "title": "Создание и выполнение программы на универсальном языке программирования",
+        "existing": "Циклы",
+        "url": "https://3.shkolkovo.online/catalog/7584"
+      }
+    ]
+  }
+}

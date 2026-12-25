@@ -46,6 +46,25 @@ app.include_router(files.router, prefix="/api/v1")
 app.include_router(tasks.router, prefix="/api/v1")
 
 
+# В браузер передаём только названия. Адреса справочника остаются на сервере.
+def display_names():
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "data/topic-references.json"
+    reference = json.loads(path.read_text(encoding="utf-8-sig"))
+    return {
+        (code, int(pos), item["existing"]): item["title"]
+        for code, sections in reference.items()
+        for pos, items in sections.items()
+        for item in items
+        if item.get("existing")
+    }
+
+
+titles = display_names()
+
+
 @app.get("/api/v1/catalog")
 def tree(c=DB):
     c.execute("set transaction isolation level repeatable read, read only")
@@ -61,6 +80,12 @@ def tree(c=DB):
         out[table] = c.execute(f"select * from {table} order by pos,{key}").fetchall()
         for row in out[table]:
             row["total"] = totals[field].get(row[key], 0)
+    numbers = {n["id"]: n for n in out["numbers"]}
+    for topic in out["topics"]:
+        parent = numbers[topic["parent"]]
+        topic["label"] = titles.get(
+            (parent["direction"], parent["pos"], topic["name"]), topic["name"]
+        )
     return out
 
 
@@ -131,42 +156,12 @@ def listing(
         condition, values = predicate(c, q)
         where.append(condition)
         args.extend(values)
-    if not q.strip() and not collection:
-        # Сначала определяем группы страницы, затем читаем только нужные карточки.
-        paths = c.execute(
-            """select paths.*,counts.size from paths join
-            (select prototype,count(*) size from tasks where status='published' group by prototype) counts using(prototype)
-            where """
-            + " and ".join(where[1:] or ["true"])
-            + " order by dp,num,tp,topic,pp,prototype",
-            args,
-        ).fetchall()
-        total = sum(p["size"] for p in paths)
-        skip = (page - 1) * 20
-        rows = []
-        for path in paths:
-            size = path.pop("size")
-            if skip >= size:
-                skip -= size
-                continue
-            batch = c.execute(
-                """select * from tasks where status='published' and prototype=%s
-                order by data->>'difficulty',id limit %s offset %s""",
-                (path["prototype"], 20 - len(rows), skip),
-            )
-            rows.extend(path | row for row in batch)
-            skip = 0
-            if len(rows) == 20:
-                break
-    else:
-        sql = " from paths join tasks using(prototype) where " + " and ".join(where)
-        total = c.execute("select count(*) total" + sql, args).fetchone()["total"]
-        rows = c.execute(
-            "select *"
-            + sql
-            + " order by dp,num,tp,topic,pp,prototype,data->>'difficulty',id limit 20 offset %s",
-            args + [(page - 1) * 20],
-        ).fetchall()
+    # Список и поиск используют один порядок по постоянному ID.
+    sql = " from paths join tasks using(prototype) where " + " and ".join(where)
+    total = c.execute("select count(*) total" + sql, args).fetchone()["total"]
+    rows = c.execute(
+        "select *" + sql + " order by id limit 20 offset %s", args + [(page - 1) * 20]
+    ).fetchall()
     grouped = {}
     if rows:
         for f in c.execute(

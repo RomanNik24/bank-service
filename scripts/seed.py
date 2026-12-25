@@ -42,6 +42,40 @@ def add_example(c, prototype, example):
     save(c, record, item["id"], "publish")
 
 
+def add_catalog(c):
+    references = json.loads(
+        (root / "data/topic-references.json").read_text(encoding="utf-8-sig")
+    )
+    numbers = c.execute("select id,direction,pos from numbers").fetchall()
+    for row in numbers:
+        code = row["direction"]
+        pos = row["pos"]
+        if code == "oge" and pos <= 5:
+            pos = 1
+        items = references.get(code, {}).get(str(pos), [])
+        for order, item in enumerate(items, 1):
+            if item.get("source"):
+                continue
+            parent = row["id"]
+            name = item["title"]
+            if item.get("existing"):
+                current = c.execute(
+                    "select 1 from topics where parent=%s and name=%s",
+                    (parent, item["existing"]),
+                ).fetchone()
+                if current:
+                    continue
+            topic = c.execute(
+                "insert into topics(parent,pos,name) values(%s,%s,%s) on conflict do nothing returning id",
+                (parent, order + 10, name),
+            ).fetchone()
+            if topic:
+                c.execute(
+                    "insert into prototypes(parent,pos,name) values(%s,1,%s)",
+                    (topic["id"], name),
+                )
+
+
 with pool().connection() as c:
     c.execute("select pg_advisory_xact_lock(hashtext('bank.seed'))")
     for code, rows in catalog.items():
@@ -115,6 +149,7 @@ with pool().connection() as c:
             "select id from prototypes where parent=%s and name=%s", (t, kind)
         ).fetchone()["id"]
         add_example(c, prototype, example)
+    add_catalog(c)
     print(
         c.execute("select count(*) numbers from numbers").fetchone(),
         c.execute("select count(*) tasks from tasks").fetchone(),
