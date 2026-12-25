@@ -75,6 +75,7 @@ def listing(
     topic: int | None = None,
     prototype: int | None = None,
     page: int = Query(1, ge=1, le=1000000),
+    collection: str = Query("", pattern="^(|fipi|past|author|statgrad|book)$"),
     q: str = Query("", max_length=200),
     c=DB,
 ):
@@ -103,6 +104,17 @@ def listing(
             continue
         where.append(field + "=%s")
         args.append(value)
+    if collection == "author":
+        where.append("data->>'original'='true'")
+    elif collection:
+        tag = {
+            "fipi": "ФИПИ",
+            "past": "Прошлые годы",
+            "statgrad": "СтатГрад",
+            "book": "Сборники",
+        }[collection]
+        where.append("(data->'tags' ? %s or data->>'source'=%s)")
+        args.extend([tag, tag])
     if q.strip():
         where.append(
             "(id::text=%s or to_tsvector('russian',(data->>'body')||' '||(data->>'source')) @@ plainto_tsquery('russian',%s))"
