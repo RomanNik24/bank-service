@@ -97,7 +97,8 @@ def upload(
     c=DB,
     idempotency_key: str = Header(""),
 ):
-    get(c, id, True, True)
+    if get(c, id, True, True)["status"] == "trash":
+        fail("Сначала восстановите задачу", 409)
     data = file.file.read(20971521)
     if len(data) > 20971520:
         fail("Лимит 20 МБ", 413)
@@ -108,9 +109,9 @@ def upload(
 
     def run():
         if (
-            c.execute("select count(*) n from files where task=%s", (id,)).fetchone()[
-                "n"
-            ]
+            c.execute(
+                "select count(*) n from files where task=%s and not hidden", (id,)
+            ).fetchone()["n"]
             >= 20
         ):
             fail("Лимит 20 файлов", 413)
@@ -131,14 +132,22 @@ def upload(
 
 @router.delete("/admin/tasks/{id}/files/{fileId}", dependencies=auth)
 def delete(id: int, fileId: int, c=DB):
-    get(c, id, True, True)
+    if get(c, id, True, True)["status"] == "trash":
+        fail("Сначала восстановите задачу", 409)
     f = c.execute(
-        "delete from files where id=%s and task=%s and not active returning key",
+        "update files set hidden=true where id=%s and task=%s and not active returning key",
         (fileId, id),
     ).fetchone()
     if not f:
         fail("Сначала отвяжите файл", 409)
-    storage("DELETE", f["key"])
+    # Старые версии сохраняют доступ к прикреплённым объектам.
+    if not c.execute(
+        "select 1 from revisions where task=%s and data->'attachments' @> %s::jsonb",
+        (id, str(fileId)),
+    ).fetchone():
+        c.execute("delete from files where id=%s", (fileId,))
+        if not c.execute("select 1 from files where key=%s", (f["key"],)).fetchone():
+            storage("DELETE", f["key"])
     return {"id": fileId}
 
 
@@ -151,7 +160,7 @@ def download(id: int, c=DB, authorization: str = Header("")):
     ).fetchone()
     if not row:
         fail("Нет файла", 404)
-    if not row["active"] or row["status"] == "draft":
+    if not row["active"] or row["status"] not in ("published", "archived"):
         if not authorization:
             fail("Нет файла", 404)
         owner(authorization)

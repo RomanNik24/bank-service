@@ -28,11 +28,8 @@ def isolated():
             core.url = files.url = ""
             files.root = Path(tmp)
             with core.pool().connection() as c:
-                c.execute(
-                    (root / "supabase/migrations/001.sql").read_text(
-                        encoding="utf-8-sig"
-                    )
-                )
+                for migration in sorted((root / "supabase/migrations").glob("*.sql")):
+                    c.execute(migration.read_text(encoding="utf-8-sig"))
                 for d in ("profile", "base"):
                     n = c.execute(
                         "insert into numbers(direction,pos,name) values(%s,1,'Геометрия') returning id",
