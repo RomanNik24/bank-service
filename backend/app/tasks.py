@@ -1,5 +1,5 @@
 import re
-from fastapi import APIRouter, Depends, Header
+from fastapi import APIRouter, Depends, Header, Query
 from pydantic import BaseModel, ConfigDict, HttpUrl, Field, ValidationError
 from psycopg.types.json import Jsonb
 from .core import DB, owner, fail, get, once
@@ -37,7 +37,8 @@ def check(c, r, id, full):
         except ValidationError:
             fail("Неверная ссылка")
     files = c.execute(
-        "select * from files where task=%s and id=any(%s)", (id, r.attachments)
+        "select * from files where task=%s and not hidden and id=any(%s)",
+        (id, r.attachments),
     ).fetchall()
     if len(files) != len(r.attachments):
         fail("Проверьте вложения")
@@ -69,12 +70,19 @@ def save(c, r, id=None, action=""):
         fail("Другая вкладка изменила задачу. Загрузите актуальную версию.", 409)
     if old and r.prototype != old["prototype"]:
         fail("Перемещение запрещено")
-    status = {"publish": "published", "unpublish": "draft", "archive": "archived"}.get(
-        action, old["status"] if old else "draft"
-    )
+    if old and (old["status"] == "trash") != (action == "restore"):
+        fail("Проверьте статус задачи в корзине", 409)
+    status = {
+        "trash": "trash",
+        "restore": "draft",
+        "revert": "draft",
+        "publish": "published",
+        "unpublish": "draft",
+        "archive": "archived",
+    }.get(action, old["status"] if old else "draft")
     if action == "archive" and old["status"] != "published":
         fail("Архивируются только опубликованные задачи")
-    check(c, r, id, status != "draft")
+    check(c, r, id, status in ("published", "archived"))
     data = Jsonb(r.model_dump(exclude={"prototype", "version"}))
     if old:
         c.execute(
@@ -90,7 +98,8 @@ def save(c, r, id=None, action=""):
     duplicate = bool(
         r.link
         and c.execute(
-            "select 1 from tasks where id<>%s and data->>'link'=%s", (id, r.link)
+            "select 1 from tasks where id<>%s and data->>'link'<>'' and md5(data->>'link')=md5(%s) and data->>'link'=%s",
+            (id, r.link, r.link),
         ).fetchone()
     )
     return {
@@ -102,10 +111,15 @@ def save(c, r, id=None, action=""):
 
 
 @router.get("/tasks")
-def listing(status: str = "", page: int = 1, c=DB):
+def listing(
+    status: str = "", page: int = Query(1, ge=1, le=1000000), q: str = "", c=DB
+):
+    from .search import predicate
+
+    condition, values = predicate(c, q) if q.strip() else ("true", [])
     return c.execute(
-        "select id,prototype,status,version,left(data->>'body',100) body from tasks where (%s='' or status=%s) order by updated desc,id desc limit 50 offset %s",
-        (status, status, max(page - 1, 0) * 50),
+        f"select id,prototype,status,version,left(data->>'body',100) body from tasks where ((%s='' and status<>'trash') or status=%s) and ({condition}) order by updated desc,id desc limit 50 offset %s",
+        (status, status, *values, max(page - 1, 0) * 50),
     ).fetchall()
 
 
@@ -128,14 +142,46 @@ def patch(id: int, r: Record, c=DB, idempotency_key: str = Header("")):
 def transition(
     id: int, action: str, payload: dict, c=DB, idempotency_key: str = Header("")
 ):
-    if action not in ("publish", "unpublish", "archive"):
+    if action not in (
+        "publish",
+        "unpublish",
+        "archive",
+        "trash",
+        "restore",
+        "revert",
+        "duplicate",
+    ):
         fail("Неизвестная операция", 404)
 
     def run():
         row = get(c, id, True, True)
         if payload.get("version") != row["version"]:
             fail("Версия изменилась", 409)
-        return save(c, Record(**{k: row[k] for k in Record.model_fields}), id, action)
+        if row["status"] == "trash" and action != "restore":
+            fail("Сначала восстановите задачу", 409)
+        record = Record(**{k: row[k] for k in Record.model_fields})
+        if action == "duplicate":
+            return duplicate_task(c, id, record)
+        if action == "revert":
+            version = payload.get("revision")
+            if type(version) != int:
+                fail("Выберите версию")
+            old = revision(c, id, version)
+            record = Record(
+                prototype=row["prototype"], version=row["version"], **old["data"]
+            )
+            c.execute(
+                "update files set hidden=false where task=%s and id=any(%s)",
+                (id, record.attachments),
+            )
+            if (
+                c.execute(
+                    "select count(*) n from files where task=%s and not hidden", (id,)
+                ).fetchone()["n"]
+                > 20
+            ):
+                fail("Освободите место для файлов старой версии", 409)
+        return save(c, record, id, action)
 
     return once(c, idempotency_key, [id, action, payload], run)
 
@@ -175,3 +221,71 @@ def classify(
         return row
 
     return once(c, idempotency_key, [collection, id, r.model_dump()], run)
+
+
+def duplicate_task(c, id, record):
+    # Создаём копию и переназначаем ссылки в одной транзакции.
+    new_id = c.execute(
+        "select nextval(pg_get_serial_sequence('tasks','id')) id"
+    ).fetchone()["id"]
+    mapping = {}
+    for old in record.attachments:
+        mapping[old] = c.execute(
+            "select nextval(pg_get_serial_sequence('files','id')) id"
+        ).fetchone()["id"]
+
+    def replace(match):
+        return "/api/v1/files/" + str(mapping[int(match.group(1))])
+
+    for field in ("body", "solution", "answer"):
+        setattr(
+            record,
+            field,
+            re.sub(r"/api/v1/files/(\d+)", replace, getattr(record, field)),
+        )
+    record.attachments = list(mapping.values())
+    data = Jsonb(record.model_dump(exclude={"prototype", "version"}))
+    c.execute(
+        "insert into tasks(id,prototype,data) values(%s,%s,%s)",
+        (new_id, record.prototype, data),
+    )
+    for old, new in mapping.items():
+        c.execute(
+            """insert into files(id,task,key,name,mime,size,section,description,active)
+        select %s,%s,key,name,mime,size,section,description,true from files where task=%s and id=%s""",
+            (new, new_id, id, old),
+        )
+    check(c, record, new_id, False)
+    return {"id": new_id, "version": 1, "status": "draft"}
+
+
+def revision(c, id, version):
+    item = c.execute(
+        "select version,status,updated,data from revisions where task=%s and version=%s",
+        (id, version),
+    ).fetchone()
+    if not item:
+        fail("Версия не найдена", 404)
+    return item
+
+
+@router.get("/tasks/{id}/history")
+def history(id: int, c=DB):
+    get(c, id, True)
+    return c.execute(
+        "select version,status,updated,left(data->>'body',100) body from revisions where task=%s order by version desc",
+        (id,),
+    ).fetchall()
+
+
+@router.get("/tasks/{id}/history/{version}")
+def snapshot(id: int, version: int, c=DB):
+    item = get(c, id, True)
+    old = revision(c, id, version)
+    item.update(old.pop("data"))
+    item.update(old)
+    item["files"] = c.execute(
+        "select id,name,mime,size,section,description from files where task=%s and id=any(%s)",
+        (id, item["attachments"]),
+    ).fetchall()
+    return item

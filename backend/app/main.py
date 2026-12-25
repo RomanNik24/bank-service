@@ -29,9 +29,7 @@ if os.getenv("WEB_ORIGIN"):
 @app.exception_handler(IntegrityError)
 async def conflict(request, e):
     return JSONResponse(
-        {
-            "detail": "РџСЂРѕРІРµСЂСЊС‚Рµ СЂРѕРґРёС‚РµР»СЏ Рё СѓРЅРёРєР°Р»СЊРЅРѕСЃС‚СЊ Р·Р°РїРёСЃРё"
-        },
+        {"detail": "Проверьте родителя и уникальность записи"},
         409,
     )
 
@@ -50,16 +48,19 @@ app.include_router(tasks.router, prefix="/api/v1")
 
 @app.get("/api/v1/catalog")
 def tree(c=DB):
+    c.execute("set transaction isolation level repeatable read, read only")
     out = {}
-    for table, field in zip(
-        ("directions", "numbers", "topics", "prototypes"),
-        ("direction", "number", "topic", "prototype"),
-    ):
+    totals = {key: {} for key in ("direction", "number", "topic", "prototype")}
+    counts = c.execute("""select paths.*,counts.total from paths join
+        (select prototype,count(*) total from tasks where status='published' group by prototype) counts using(prototype)""")
+    for row in counts:
+        for key, bucket in totals.items():
+            bucket[row[key]] = bucket.get(row[key], 0) + row["total"]
+    for table, field in zip(("directions", "numbers", "topics", "prototypes"), totals):
         key = "code" if field == "direction" else "id"
-        out[table] = (
-            c.execute(f"""select a.*,coalesce(b.total,0) total from {table} a left join
-  (select {field},count(*) total from paths join tasks using(prototype) where status='published' group by {field}) b on a.{key}=b.{field} order by pos,a.{key}""").fetchall()
-        )
+        out[table] = c.execute(f"select * from {table} order by pos,{key}").fetchall()
+        for row in out[table]:
+            row["total"] = totals[field].get(row[key], 0)
     return out
 
 
@@ -79,10 +80,19 @@ def listing(
     q: str = Query("", max_length=200),
     c=DB,
 ):
-    if not c.execute("select 1 from directions where code=%s", (direction,)).fetchone():
-        fail("РќРµС‚ РЅР°РїСЂР°РІР»РµРЅРёСЏ")
-    where = ["status='published'", "direction=%s"]
-    args = [direction]
+    c.execute("set transaction isolation level repeatable read, read only")
+    if (
+        direction != "all"
+        and not c.execute(
+            "select 1 from directions where code=%s", (direction,)
+        ).fetchone()
+    ):
+        fail("Нет направления")
+    where = ["status='published'"]
+    args = []
+    if direction != "all":
+        where.append("direction=%s")
+        args.append(direction)
 
     if (
         any(v is not None for v in (number, topic, prototype))
@@ -116,18 +126,47 @@ def listing(
         where.append("(data->'tags' ? %s or data->>'source'=%s)")
         args.extend([tag, tag])
     if q.strip():
-        where.append(
-            "(id::text=%s or to_tsvector('russian',(data->>'body')||' '||(data->>'source')) @@ plainto_tsquery('russian',%s))"
-        )
-        args.extend([q.strip()] * 2)
-    sql = " from paths join tasks using(prototype) where " + " and ".join(where)
-    total = c.execute("select count(*) total" + sql, args).fetchone()["total"]
-    rows = c.execute(
-        "select *"
-        + sql
-        + " order by num,tp,topic,pp,prototype,data->>'difficulty',id limit 20 offset %s",
-        args + [(page - 1) * 20],
-    ).fetchall()
+        from .search import predicate
+
+        condition, values = predicate(c, q)
+        where.append(condition)
+        args.extend(values)
+    if not q.strip() and not collection:
+        # Сначала определяем группы страницы, затем читаем только нужные карточки.
+        paths = c.execute(
+            """select paths.*,counts.size from paths join
+            (select prototype,count(*) size from tasks where status='published' group by prototype) counts using(prototype)
+            where """
+            + " and ".join(where[1:] or ["true"])
+            + " order by dp,num,tp,topic,pp,prototype",
+            args,
+        ).fetchall()
+        total = sum(p["size"] for p in paths)
+        skip = (page - 1) * 20
+        rows = []
+        for path in paths:
+            size = path.pop("size")
+            if skip >= size:
+                skip -= size
+                continue
+            batch = c.execute(
+                """select * from tasks where status='published' and prototype=%s
+                order by data->>'difficulty',id limit %s offset %s""",
+                (path["prototype"], 20 - len(rows), skip),
+            )
+            rows.extend(path | row for row in batch)
+            skip = 0
+            if len(rows) == 20:
+                break
+    else:
+        sql = " from paths join tasks using(prototype) where " + " and ".join(where)
+        total = c.execute("select count(*) total" + sql, args).fetchone()["total"]
+        rows = c.execute(
+            "select *"
+            + sql
+            + " order by dp,num,tp,topic,pp,prototype,data->>'difficulty',id limit 20 offset %s",
+            args + [(page - 1) * 20],
+        ).fetchall()
     grouped = {}
     if rows:
         for f in c.execute(

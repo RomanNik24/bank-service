@@ -17,7 +17,8 @@ function href(d: string, n?: number, t?: number, p?: number) {
     "/catalog?" + params({ direction: d, number: n, topic: t, prototype: p })
   );
 }
-const chosen = query.has("direction") || !!id || !!query.get("q");
+const chosen =
+  (query.has("direction") && direction !== "all") || !!id || !!query.get("q");
 const collection = query.get("collection") || "";
 const showFeed = !!(
   topic ||
@@ -94,13 +95,17 @@ function App() {
           </a>
           {!admin && (
             <form action="/catalog">
-              <input type="hidden" name="direction" value={direction} />
+              <input
+                type="hidden"
+                name="direction"
+                value={chosen && !id ? direction : "all"}
+              />
               <input
                 aria-label="Поиск"
                 name="q"
                 maxLength={200}
                 defaultValue={query.get("q") || ""}
-                placeholder="Поиск по ID, условию или источнику"
+                placeholder="ID, условие, источник или тег"
               />
             </form>
           )}
@@ -144,7 +149,7 @@ function App() {
           <section className="picker">
             <div className="trail">
               <a href="/">Предметы</a>
-              {chosen && (
+              {chosen && direction !== "all" && (
                 <>
                   {" "}
                   / <a href={href(direction)}>{subject?.name}</a>
@@ -273,6 +278,23 @@ function App() {
                       subject?.name}{" "}
                   <small>{data.total}</small>
                 </h1>
+                {query.get("q") && (
+                  <div className="line">
+                    <a href={direction === "all" ? "/" : href(direction)}>
+                      Сбросить поиск
+                    </a>
+                    {direction !== "all" && (
+                      <a
+                        href={
+                          "/catalog?" +
+                          params({ direction: "all", q: query.get("q") || "" })
+                        }
+                      >
+                        Искать по всем предметам
+                      </a>
+                    )}
+                  </div>
+                )}
                 {n && (
                   <div className="line">
                     <a href={href(direction, number) + "#unit" + number}>
@@ -283,7 +305,9 @@ function App() {
                 )}
                 {!data.total && (
                   <article>
-                    Пока нет задач.{" "}
+                    {query.get("q")
+                      ? "По запросу ничего не найдено."
+                      : "Пока нет задач."}{" "}
                     {collection === "fipi" && (
                       <a
                         target="_blank"
@@ -310,6 +334,9 @@ function App() {
                   <Fragment key={row.id}>
                     {data.items[i - 1]?.prototype !== row.prototype && (
                       <h3>
+                        {direction === "all" &&
+                          tree.directions.find((d) => d.code === row.direction)
+                            ?.name + " · "}
                         №{row.num} · {row.theme} / {row.kind}
                       </h3>
                     )}

@@ -15,7 +15,8 @@ if(!(Test-Path "$dir\db\postmaster.pid")){
  & "$bin\pg_ctl.exe" -D "$dir\db" -o "-h 127.0.0.1 -p 55439" -l "$dir\db.log" start
 }
 $env:PGPASSWORD=Get-Content "$dir\pw"
-if(Test-Path supabase/migrations/001.sql){
- psql -h 127.0.0.1 -p 55439 -U bank -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/001.sql
+foreach($migration in (Get-ChildItem supabase/migrations/*.sql | Sort-Object Name)){
+ psql -h 127.0.0.1 -p 55439 -U bank -d postgres -v ON_ERROR_STOP=1 -f $migration.FullName
+ if($LASTEXITCODE){throw "Ошибка миграции $migration"}
 }
 Remove-Item Env:PGPASSWORD

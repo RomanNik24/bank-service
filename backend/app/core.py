@@ -34,7 +34,7 @@ def db():
         yield c
 
 
-DB = Depends(db)
+DB = Depends(db, scope="function")
 
 
 def fail(message, status=422):
@@ -94,7 +94,7 @@ def get(c, id, admin=False, lock=False):
         + (" for update of tasks" if lock else ""),
         (id,),
     ).fetchone()
-    if not row or (not admin and row["status"] == "draft"):
+    if not row or (not admin and row["status"] not in ("published", "archived")):
         fail("Задача недоступна", 404)
     return present(c, row, admin)
 
@@ -107,7 +107,7 @@ def present(c, row, admin=False, grouped=None):
         grouped.get(row["id"], [])
         if grouped is not None
         else c.execute(
-            "select id,name,mime,size,section,description,active from files where task=%s and (active or %s) order by id",
+            "select id,name,mime,size,section,description,active from files where task=%s and not hidden and (active or %s) order by id",
             (row["id"], admin),
         ).fetchall()
     )
