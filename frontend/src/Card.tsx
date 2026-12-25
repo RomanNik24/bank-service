@@ -52,14 +52,19 @@ export function Card({ t, preview = false }: { t: Task; preview?: boolean }) {
               const f = files.find((f) => src === "/api/v1/files/" + f.id);
               return f ? <Asset f={f} preview={preview} /> : null;
             },
-            a: ({ children, href }) =>
-              href?.startsWith("https://") ? (
+            a: ({ children, href }) => {
+              const attachment = files.find(
+                (f) => href === "/api/v1/files/" + f.id,
+              );
+              if (attachment) return <Asset f={attachment} preview={preview} />;
+              return href?.startsWith("https://") ? (
                 <a href={href} rel="noreferrer" target="_blank">
                   {children}
                 </a>
               ) : (
                 <>{children}</>
-              ),
+              );
+            },
           }}
         >
           {t[k]}

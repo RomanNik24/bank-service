@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { createClient } from "@supabase/supabase-js";
 import {
   api,
@@ -9,6 +9,7 @@ import {
   type Task,
   type FileRow,
 } from "./api";
+import { History } from "./History";
 import { Card } from "./Card";
 const env = import.meta.env;
 const auth = env.VITE_SUPABASE_URL
@@ -41,6 +42,7 @@ const empty: Task = {
 };
 const labels = {
   draft: "Черновик",
+  trash: "Корзина",
   published: "Опубликовано",
   archived: "Архив",
 };
@@ -66,13 +68,28 @@ export default function Admin({ tree }: { tree: Tree }) {
     });
     return () => data.subscription.unsubscribe();
   }, []);
+  const [search, setSearch] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const editing = useRef(0);
+  const trashed = t.status === "trash";
   const path = "/admin/tasks";
   async function refresh() {
-    list(await api<Task[]>(path + "?status=" + status + "&page=" + page));
+    list(
+      await api<Task[]>(
+        path +
+          "?q=" +
+          encodeURIComponent(search) +
+          "&status=" +
+          status +
+          "&page=" +
+          page,
+      ),
+    );
     setReady(true);
   }
   async function run(fn: () => Promise<void>) {
-    if (busy) return;
+    if (busy || saving) return;
     lock(true);
     say("");
     errorsSet({});
@@ -87,7 +104,31 @@ export default function Admin({ tree }: { tree: Tree }) {
   }
   useEffect(() => {
     if (ready) run(refresh);
-  }, [status, page]);
+  }, [status, page, search]);
+  useEffect(() => {
+    if (
+      !ready ||
+      busy ||
+      saving ||
+      failed ||
+      !dirty ||
+      !t.prototype ||
+      t.status !== "draft"
+    )
+      return;
+    const timer = setTimeout(async () => {
+      setSaving(true);
+      try {
+        await save(true);
+      } catch (e) {
+        setFailed(true);
+        say("Автосохранение приостановлено. " + (e as Error).message);
+      } finally {
+        setSaving(false);
+      }
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [t, ready, dirty, busy, saving, failed]);
   useEffect(() => {
     if (!dirty) return;
     function warn(e: BeforeUnloadEvent) {
@@ -98,6 +139,9 @@ export default function Admin({ tree }: { tree: Tree }) {
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
   function update(p: Partial<Task>) {
+    if (!busy && !saving) say("");
+    editing.current++;
+    setFailed(false);
     set({ ...t, ...p });
     mark(true);
   }
@@ -105,10 +149,12 @@ export default function Admin({ tree }: { tree: Tree }) {
     return !dirty || confirm("Отменить несохранённые изменения?");
   }
   async function read(id: number) {
+    setFailed(false);
     set(await api<Task>(path + "/" + id));
     mark(false);
   }
-  async function save() {
+  async function save(auto = false) {
+    const change = editing.current;
     const {
       prototype,
       source,
@@ -143,8 +189,20 @@ export default function Admin({ tree }: { tree: Tree }) {
         version,
       },
     );
-    set({ ...t, ...r });
-    mark(false);
+    set((current) => ({ ...current, ...r }));
+    mark(change !== editing.current);
+    setFailed(false);
+    if (auto) {
+      say(
+        change === editing.current
+          ? r.duplicate
+            ? "Черновик сохранён автоматически. Такая ссылка уже есть"
+            : "Черновик сохранён автоматически"
+          : "Есть новые изменения",
+      );
+      await refresh();
+      return r;
+    }
     say(r.duplicate ? "Сохранено. Такая ссылка уже есть" : "Сохранено");
     await refresh();
     return r;
@@ -156,7 +214,24 @@ export default function Admin({ tree }: { tree: Tree }) {
     await refresh();
     say("Статус изменён");
   }
+  async function operate(action: string, revision?: number) {
+    const result = await api<{ id: number }>(
+      path + "/" + t.id + "/" + action,
+      "POST",
+      { version: t.version, revision },
+    );
+    await read(result.id);
+    await refresh();
+    say(
+      action === "trash"
+        ? "Задача в корзине"
+        : action === "duplicate"
+          ? "Создана копия в черновиках"
+          : "Восстановлено в черновики",
+    );
+  }
   function upload(file: File) {
+    if (trashed || saving) return;
     const desc = file.type.startsWith("image/")
       ? prompt("Описание изображения")
       : "";
@@ -174,6 +249,7 @@ export default function Admin({ tree }: { tree: Tree }) {
         files: [...t.files, f],
         attachments: [...t.attachments, f.id],
       });
+      setFailed(false);
       mark(true);
       say("Файл загружен. Сохраните изменения для привязки.");
     });
@@ -279,11 +355,16 @@ export default function Admin({ tree }: { tree: Tree }) {
       <div className="line">
         <h1>Управление</h1>
         <button
+          disabled={busy || saving}
           onClick={() => {
             if (discard()) {
               login("");
               auth?.auth.signOut();
               setReady(false);
+              setFailed(false);
+              setSearch("");
+              filter("");
+              move(1);
               set(empty);
               mark(false);
             }
@@ -370,7 +451,24 @@ export default function Admin({ tree }: { tree: Tree }) {
       </details>
       <details className="panel">
         <summary>Список задач</summary>
+        <form
+          className="line"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSearch(String(new FormData(e.currentTarget).get("q")));
+            move(1);
+          }}
+        >
+          <input
+            name="q"
+            maxLength={200}
+            aria-label="Поиск в управлении"
+            placeholder="ID, начало слова, источник или тег"
+          />
+          <button disabled={busy || saving}>Найти</button>
+        </form>
         <select
+          disabled={busy || saving}
           aria-label="Статус"
           value={status}
           onChange={(e) => {
@@ -378,7 +476,7 @@ export default function Admin({ tree }: { tree: Tree }) {
             move(1);
           }}
         >
-          <option value="">Все</option>
+          <option value="">Все, кроме корзины</option>
           {Object.entries(labels).map(([v, l]) => (
             <option key={v} value={v}>
               {l}
@@ -388,21 +486,84 @@ export default function Admin({ tree }: { tree: Tree }) {
         {rows.map((x) => (
           <button
             key={x.id}
+            disabled={busy || saving}
             className="branch"
             onClick={() => discard() && run(() => read(x.id))}
           >
             №{x.id} · {x.body} · {labels[x.status as keyof typeof labels]}
           </button>
         ))}
-        <button disabled={page === 1} onClick={() => move(page - 1)}>
+        <button
+          disabled={busy || saving || page === 1}
+          onClick={() => move(page - 1)}
+        >
           Назад
         </button>
-        <button disabled={rows.length < 50} onClick={() => move(page + 1)}>
+        <button
+          disabled={busy || saving || rows.length < 50}
+          onClick={() => move(page + 1)}
+        >
           Далее
         </button>
       </details>
+      {t.id > 0 && (
+        <div className="panel">
+          <div className="line">
+            <b>
+              Задача №{t.id} · Версия {t.version}
+            </b>
+            {trashed ? (
+              <button
+                disabled={busy}
+                onClick={() => run(() => operate("restore"))}
+              >
+                Восстановить в черновики
+              </button>
+            ) : (
+              <>
+                <button
+                  disabled={busy || saving || dirty}
+                  onClick={() => run(() => operate("duplicate"))}
+                >
+                  Дублировать
+                </button>
+                <button
+                  disabled={busy || saving || dirty}
+                  onClick={() =>
+                    confirm(
+                      "Переместить задачу в корзину? Ссылка станет недоступна.",
+                    ) && run(() => operate("trash"))
+                  }
+                >
+                  В корзину
+                </button>
+              </>
+            )}
+          </div>
+          <History
+            key={t.id + "-" + t.version}
+            task={t}
+            disabled={busy || dirty || saving || trashed}
+            restore={(v) => run(() => operate("revert", v))}
+          />
+        </div>
+      )}
+      {trashed && (
+        <button
+          disabled={busy}
+          onClick={() => {
+            set(empty);
+            setFailed(false);
+            say("");
+            errorsSet({});
+          }}
+        >
+          Новая задача
+        </button>
+      )}
+      <output aria-live="polite">{saving ? "Сохраняем черновик…" : msg}</output>
       <fieldset
-        disabled={busy}
+        disabled={busy || trashed}
         onPaste={(e) => {
           const f = e.clipboardData.files[0];
           if (f) {
@@ -416,7 +577,7 @@ export default function Admin({ tree }: { tree: Tree }) {
           if (e.dataTransfer.files[0]) upload(e.dataTransfer.files[0]);
         }}
       >
-        <div className="line toolbar">
+        <fieldset className="line toolbar" disabled={saving}>
           <b>
             {labels[t.status as keyof typeof labels]} {t.id || ""}{" "}
             {dirty && "• Есть изменения"}
@@ -448,6 +609,7 @@ export default function Admin({ tree }: { tree: Tree }) {
           <button
             onClick={() => {
               if (discard()) {
+                setFailed(false);
                 set({
                   ...empty,
                   prototype: t.prototype,
@@ -462,8 +624,7 @@ export default function Admin({ tree }: { tree: Tree }) {
           >
             Добавить ещё в этот прототип
           </button>
-          <output>{msg}</output>
-        </div>
+        </fieldset>
         <button className="mobile" onClick={() => showPreview(!previewOnly)}>
           {previewOnly ? "Редактировать" : "Предпросмотр"}
         </button>
@@ -474,7 +635,7 @@ export default function Admin({ tree }: { tree: Tree }) {
             <label>
               Прототип
               <select
-                disabled={!!t.id}
+                disabled={!!t.id || saving}
                 value={t.prototype}
                 onChange={(e) => update({ prototype: +e.target.value })}
               >
@@ -535,6 +696,7 @@ export default function Admin({ tree }: { tree: Tree }) {
               <option value="solution">К решению</option>
             </select>
             <input
+              disabled={saving}
               aria-label="Вложение"
               type="file"
               onChange={(e) => {
